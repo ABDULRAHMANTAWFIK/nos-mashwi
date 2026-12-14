@@ -219,8 +219,10 @@ tabsEl.insertAdjacentHTML("beforeend", tabKeys.map((k, i) =>
 ).join(""));
 
 function movePill(btn) {
+  if (!btn) return;
   pill.style.width = btn.offsetWidth + "px";
-  pill.style.transform = `translateX(${btn.offsetLeft - 6.4}px)`;
+  pill.style.height = btn.offsetHeight + "px";
+  pill.style.transform = `translate(${btn.offsetLeft}px, ${btn.offsetTop - 6.4}px)`;
 }
 let activeTab = tabKeys[0];
 function renderMenu(key, query = "") {
