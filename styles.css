@@ -1188,3 +1188,103 @@ html{scroll-padding-top:16px}
   .hero-title{font-weight:800;letter-spacing:0}
   .section-head h2 em,.visit-copy h2 em,.hero-kicker,.brand-text small{font-weight:700}
 }
+
+/* ===== v14 visit redesign (owner: layout broken here) + hero copy =====
+   Compact balanced card: 2x2 actions at every width, horizontal
+   illustrative map strip, no giant empty arch. Effects kept. */
+.visit{padding-block:clamp(2.6rem,6vw,4.2rem)}
+.visit-card{grid-template-columns:1.02fr .98fr;align-items:stretch;
+  gap:clamp(1.4rem,4vw,3rem);padding:clamp(1.6rem,4vw,2.8rem);border-radius:32px}
+.visit-copy{display:flex;flex-direction:column;justify-content:center;text-align:start}
+.visit-copy .eyebrow{justify-content:flex-start}
+.visit-copy h2{font-size:clamp(2.1rem,4.4vw,3.2rem);line-height:1.22;margin:.45rem 0 .7rem}
+.visit-copy h2 em{font-size:1em;line-height:1.3}
+.visit-copy address{font-size:1.05rem;line-height:1.85;margin-bottom:1.25rem}
+.visit-actions{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;max-width:none;width:100%}
+.visit-actions .btn{justify-content:center;align-items:center;text-align:center;
+  min-height:56px;padding:.55rem .7rem;border-radius:18px;line-height:1.35}
+.visit-call{flex-direction:column;gap:.05rem}
+.visit-call .btn-label{font-size:.82rem;font-weight:700;opacity:.85}
+.visit-call .btn-num{font-size:1.06rem;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+.visit-link{font-size:.98rem}
+.visit-mapwrap{margin:0;display:flex;flex-direction:column;justify-content:center;gap:.55rem}
+.visit-map{width:100%;height:auto;display:block;border-radius:24px;
+  box-shadow:0 18px 38px rgba(60,35,10,.28);font-family:var(--font-display)}
+.visit-map .pin{animation:pinBounce 2.2s ease-in-out infinite;transform-origin:220px 112px}
+.visit-map .route{animation:routeDash 2.4s linear infinite}
+.visit-mapwrap figcaption{text-align:center;font-size:.85rem;font-weight:700;color:var(--muted)}
+@media(max-width:960px){
+  .visit{padding-block:2.4rem}
+  .visit-card{grid-template-columns:1fr;gap:1.15rem;padding:1.35rem 1.15rem;border-radius:26px;text-align:center}
+  .visit-copy{align-items:center;text-align:center}
+  .visit-copy .eyebrow{justify-content:center}
+  .visit-copy h2{font-size:2.05rem;margin:.35rem 0 .55rem}
+  .visit-copy address{font-size:1rem;line-height:1.8;margin-bottom:1rem}
+  .visit-actions{grid-template-columns:1fr 1fr;gap:.6rem}
+  .visit-actions .btn{min-height:54px;width:auto}
+  .visit-call .btn-num{font-size:.98rem}
+  .visit-link{font-size:.92rem}
+  .visit-map{border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .visit-map .pin,.visit-map .route{animation:none!important}
+}
+.visit-copy address span{display:block}
+@media(max-width:960px){
+  .visit-card{padding:1.3rem .95rem}
+  .visit-copy address{font-size:.9rem;line-height:1.75}
+  .visit-copy address span{white-space:nowrap}
+}
+@media(max-width:400px){.visit-copy address{font-size:.82rem}}
+@media(max-width:400px){.visit-copy address{font-size:.76rem}}
+
+/* ===== v14 fixed cart/checkout bar + checkout form (owner request).
+   Only the cart stays fixed while scrolling; header/nav stay static. ===== */
+.cart-bar{position:fixed;inset-inline:0;bottom:0;z-index:120;
+  display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+  padding:.6rem clamp(.8rem,4vw,2rem) calc(.6rem + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(36,28,21,.96),rgba(20,14,8,.98));
+  border-top:2px solid rgba(249,115,22,.55);
+  box-shadow:0 -14px 36px rgba(0,0,0,.45);color:var(--cream);
+  transition:transform .35s var(--ease)}
+.cart-bar.has-items{border-top-color:var(--ember-2)}
+.cart-bar.pulse{animation:cartPulse .55s var(--ease)}
+@keyframes cartPulse{35%{transform:scale(1.025)}}
+.cart-info{display:flex;align-items:center;gap:.7rem;min-width:0}
+.cart-icon{position:relative;font-size:1.55rem;line-height:1}
+.cart-count{position:absolute;top:-.55em;inset-inline-end:-.7em;min-width:1.45em;height:1.45em;
+  display:grid;place-items:center;padding:0 .25em;border-radius:99px;
+  background:var(--ember);color:#fff;font-size:.72rem;font-weight:900}
+.cart-count.bump{animation:bump .45s var(--ease)}
+.cart-text{display:flex;flex-direction:column;line-height:1.25}
+.cart-text small{color:#d8c6a8;font-weight:700;font-size:.82rem}
+.cart-text strong{font-size:1.12rem;font-weight:900}
+.cart-checkout{min-height:50px;padding:.6rem 1.5rem;white-space:nowrap}
+.cart-checkout:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.footer{padding-bottom:7.2rem}
+.fly-photo{position:fixed;z-index:210;border-radius:16px;object-fit:cover;
+  pointer-events:none;box-shadow:0 18px 40px rgba(0,0,0,.5);will-change:transform,opacity}
+.checkout-form{display:grid;gap:.8rem;margin-top:1.4rem;padding-top:1.2rem;
+  border-top:1px dashed rgba(60,35,10,.25)}
+.checkout-form h3{font-size:1.25rem;font-weight:900}
+.checkout-form label{display:grid;gap:.35rem;font-weight:800;font-size:.95rem}
+.checkout-form input,.checkout-form textarea{font:inherit;font-weight:600;width:100%;
+  padding:.7rem .9rem;border:2px solid rgba(60,35,10,.22);border-radius:14px;
+  background:#fff;color:var(--ink);resize:vertical}
+.checkout-form input:focus,.checkout-form textarea:focus{outline:none;border-color:var(--ember-2)}
+.checkout-form .invalid{border-color:#c81e1e;background:#fff5f5}
+.co-location-status{font-size:.88rem;font-weight:700;color:var(--muted);margin-top:.45rem;min-height:1.2em}
+.co-location-status.ok{color:#15803d}
+.co-error{color:#b91c1c;font-weight:800;font-size:.92rem;min-height:1.2em}
+.delivery-note{text-align:center;font-weight:900;color:var(--ember);
+  background:rgba(230,59,18,.08);border:1px dashed rgba(230,59,18,.4);
+  border-radius:12px;padding:.5rem .7rem}
+.btn-whatsapp{color:#fff;background:linear-gradient(135deg,#22c55e,#128c4a);
+  box-shadow:0 16px 34px rgba(18,140,74,.35);justify-content:center;min-height:54px}
+@media(max-width:640px){
+  .cart-checkout{padding-inline:1.15rem}
+  .drawer{width:min(430px,100vw)}
+}
+@media(prefers-reduced-motion:reduce){
+  .cart-bar.pulse,.cart-count.bump{animation:none!important}
+}

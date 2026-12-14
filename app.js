@@ -68,25 +68,50 @@ const priceOf = (price, size = "") =>
   (price && typeof price === "object") ? price[size] : price;
 const fmtPrice = (n) => `${n} جنيه`;
 
-/* real licensed grill photography (see PROVENANCE.md) */
+/* real licensed photography, one photo per menu item matching its main
+   ingredient (see PROVENANCE.md) — generic licensed photos, not the
+   restaurant's own dishes */
 const PHOTOS = {
-  sandwiches: ["kofta-skewers", "steak-fire", "chicken-skewers", "shawarma-wrap", "steak-flames-smoke", "chicken-flatbread"],
-  weight: ["kofta-skewers", "steak-fire", "steak-flames-smoke", "grilled-chicken"],
-  meals: ["grilled-chicken", "chicken-skewers", "mixed-platter", "chicken-flatbread", "steak-fire", "kofta-skewers"],
-  boxes: ["mixed-platter", "steak-fire", "chicken-skewers", "chicken-flatbread", "kofta-skewers"],
-  drinks: ["embers", "steak-flames-smoke", "hero-grill-embers", "kofta-skewers", "chicken-skewers"],
+  sandwiches: ["menu-sand-kofta", "chicken-skewers", "menu-sand-tarb", "menu-sand-liver",
+    "menu-sand-steak", "menu-sand-hawawshi", "menu-sand-hawawshi-mozz", "menu-sand-chicken-kofta",
+    "menu-sand-doner", "menu-sand-half", "menu-sand-furooj"],
+  weight: ["kofta-skewers", "menu-weight-tarb", "menu-weight-fillet", "grilled-chicken"],
+  meals: ["menu-meal-1", "menu-meal-2", "menu-meal-3", "menu-meal-4", "menu-meal-5", "menu-meal-6"],
+  boxes: ["menu-box-akeel", "menu-box-half", "mixed-platter", "menu-box-tawfeer", "menu-box-mazag"],
+  drinks: ["menu-drink-pepsi", "menu-drink-tea", "menu-drink-whiskey", "menu-drink-sunshine", "menu-drink-water"],
 };
 const PHOTO_ALT = {
-  "shawarma-wrap": "ساندوتش مشويات حقيقي ملفوف",
-  "chicken-flatbread": "فراخ مشوية حقيقية على عيش بلدي",
+  "menu-sand-kofta": "طبق أسياخ كفتة مشوية مع خضار",
+  "chicken-skewers": "أسياخ شيش فراخ حقيقية على شواية فحم",
+  "menu-sand-tarb": "أسياخ لحم مفروم مشوية لامعة على الشواية",
+  "menu-sand-liver": "شرائح كبدة متشوحة مع بصل وفلفل في طاسة",
+  "menu-sand-steak": "ساندوتش شرائح استيك مع خضار ورقية",
+  "menu-sand-hawawshi": "عيش محشي لحم مفروم متبل مخبوز على الطريقة الشرقية",
+  "menu-sand-hawawshi-mozz": "عيش محشي جبنة موتزاريلا سايحة",
+  "menu-sand-chicken-kofta": "أسياخ كفتة فراخ مشوية على لوح خشب",
+  "menu-sand-doner": "ساندوتش دونر ملفوف مقطوع يبين الحشو",
+  "menu-sand-half": "ساندوتش فراخ مقرمشة مع كابوتشا وصوص",
+  "menu-sand-furooj": "ساندوتش فراخ مشوي ملفوف مقطوع نصفين",
   "kofta-skewers": "أسياخ كفتة حقيقية على الفحم",
-  "steak-fire": "استيك حقيقي يتشوي وسط اللهب",
-  "chicken-skewers": "أسياخ فراخ حقيقية على شواية فحم",
-  "mixed-platter": "صينية مشاوي مشكلة حقيقية",
+  "menu-weight-tarb": "أسياخ لحم مفروم تتشوي فوق جمر ودخان",
+  "menu-weight-fillet": "شرائح استيك فلتو مشوية مقطعة",
   "grilled-chicken": "فراخ حقيقية تتشوي على الشواية",
-  "embers": "جمر فحم حقيقي متوهج",
-  "hero-grill-embers": "مشويات حقيقية فوق جمر متوهج",
-  "steak-flames-smoke": "مشويات حقيقية فوق نار ودخان",
+  "menu-meal-1": "صينية مشاوي مشكلة: شيش وكفتة ومشويات",
+  "menu-meal-2": "فراخ مشوية مع أرز أبيض وسلطة طماطم",
+  "menu-meal-3": "أسياخ مشوية فوق أرز مع سلطة جانبية",
+  "menu-meal-4": "صينية فراخ مشوية مع أرز وسلطات وصوصات",
+  "menu-meal-5": "طبق كفتة وفراخ مشوية مع أرز",
+  "menu-meal-6": "طبق أسياخ كفتة وفراخ مشكلة مع خضار",
+  "menu-box-akeel": "صينية مشاوي مشكلة كفتة وشيش وطرب",
+  "menu-box-half": "طبق مشاوي مشكلة كفتة وفراخ وكبدة",
+  "mixed-platter": "صينية مشاوي مشكلة كبيرة للشلة",
+  "menu-box-tawfeer": "طبق أسياخ كفتة مشوية مع خضار",
+  "menu-box-mazag": "صينية مشاوي مشكلة استيك وطرب وكفتة",
+  "menu-drink-pepsi": "كوب مشروب غازي غامق مثلج بالتلج",
+  "menu-drink-tea": "كوباية شاي أحمر سخنة",
+  "menu-drink-whiskey": "كوب مشروب مثلج طويل",
+  "menu-drink-sunshine": "كوب عصير برتقال مع شريحة برتقال",
+  "menu-drink-water": "مياه بتتصب من إزازة في كوباية",
 };
 const photoFor = (catKey, i) => PHOTOS[catKey][i % PHOTOS[catKey].length];
 
@@ -108,6 +133,12 @@ function renderOrder() {
   });
   const body = $("#drawerBody");
   $("#orderTotal").textContent = fmtPrice(orderTotalPrice());
+  const cartBar = $("#cartBar");
+  $("#cartCount").textContent = n;
+  $("#cartTotal").textContent = fmtPrice(orderTotalPrice());
+  $("#cartLabel").textContent = n ? `${n} ${n === 1 ? "صنف" : "أصناف"} في سلتك` : "سلتك فاضية";
+  $("#openCheckout").disabled = !n;
+  cartBar.classList.toggle("has-items", !!n);
   if (!order.size) {
     body.innerHTML = `<div class="drawer-empty"><span class="big">🔥</span>
       لسه ما اخترتش حاجة.<br>روح للمنيو وضيف اللي نفسك فيه.</div>`;
@@ -124,27 +155,37 @@ function renderOrder() {
     </div>`).join("");
 }
 function flyToCart(sourceEl) {
-  if (reduced || !sourceEl) return;
-  const target = $("#openOrder");
-  const a = sourceEl.getBoundingClientRect(), b = target.getBoundingClientRect();
-  const targetVisible = b.bottom > 0 && b.top < innerHeight && b.right > 0 && b.left < innerWidth;
-  if (!targetVisible) return; /* header scrolled away: in-card confirmation instead, no flight to invisible target */
-  const dot = document.createElement("span");
-  dot.className = "fly-ember";
-  dot.setAttribute("aria-hidden", "true");
-  document.body.appendChild(dot);
-  const x0 = a.left + a.width / 2 - 11, y0 = a.top + a.height / 2 - 11;
-  const x1 = b.left + b.width / 2 - 11, y1 = b.top + b.height / 2 - 11;
-  const arc = Math.min(190, Math.abs(x1 - x0) * .42 + 70);
-  const anim = dot.animate([
-    { transform: `translate(${x0}px,${y0}px) scale(.7)`, opacity: 1 },
-    { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - arc}px) scale(1.25)`, opacity: 1, offset: .55 },
-    { transform: `translate(${x1}px,${y1}px) scale(.35)`, opacity: .9 },
-  ], { duration: 780, easing: "cubic-bezier(.22,1,.36,1)" });
-  anim.onfinish = () => {
-    dot.remove();
-    orderCountEls.forEach((el) => { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); });
+  const bar = $("#cartBar");
+  const pulse = () => {
+    bar.classList.remove("pulse"); void bar.offsetWidth; bar.classList.add("pulse");
+    const c = $("#cartCount");
+    c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
   };
+  if (reduced || !sourceEl) { pulse(); return; }
+  const card = sourceEl.closest("article");
+  const img = card ? card.querySelector("img") : null;
+  const b = bar.getBoundingClientRect();
+  const targetX = b.left + 44, targetY = b.top + b.height / 2;
+  if (!img) { pulse(); return; }
+  const a = img.getBoundingClientRect();
+  if (a.bottom < 0 || a.top > innerHeight) { pulse(); return; }
+  const clone = img.cloneNode();
+  clone.className = "fly-photo";
+  clone.removeAttribute("loading");
+  Object.assign(clone.style, {
+    left: a.left + "px", top: a.top + "px",
+    width: a.width + "px", height: a.height + "px", margin: "0",
+  });
+  document.body.appendChild(clone);
+  const dx = targetX - (a.left + a.width / 2);
+  const dy = targetY - (a.top + a.height / 2);
+  const anim = clone.animate([
+    { transform: "translate(0,0) scale(1)", opacity: 1, borderRadius: "16px" },
+    { transform: `translate(${dx * .55}px,${dy * .55 - 110}px) scale(.45) rotate(-4deg)`, opacity: .95, offset: .55 },
+    { transform: `translate(${dx}px,${dy}px) scale(.08) rotate(6deg)`, opacity: .25, borderRadius: "50%" },
+  ], { duration: 820, easing: "cubic-bezier(.22,1,.36,1)" });
+  anim.onfinish = () => { clone.remove(); pulse(); };
+  anim.oncancel = () => clone.remove();
 }
 function addToOrder(name, detail = "", sourceEl = null, price = 0) {
   const key = name + "|" + detail;
@@ -191,9 +232,84 @@ function setDrawer(open) {
   document.body.style.overflow = open ? "hidden" : "";
 }
 $("#openOrder").addEventListener("click", () => setDrawer(true));
+$("#openCheckout").addEventListener("click", () => setDrawer(true));
 $("#closeOrder").addEventListener("click", () => setDrawer(false));
 backdrop.addEventListener("click", () => setDrawer(false));
 addEventListener("keydown", (e) => { if (e.key === "Escape") setDrawer(false); });
+
+
+/* ---------- checkout: customer data + optional location + WhatsApp ---------- */
+/* Restaurant WhatsApp number (international format, no +).
+   TODO(owner): choose between 201112030721 and 201042436767. */
+const WHATSAPP_NUMBER = "";
+let customerLocation = "";
+$("#coLocate").addEventListener("click", () => {
+  const status = $("#coLocationStatus");
+  if (!navigator.geolocation) {
+    status.textContent = "المتصفح مش بيدعم تحديد الموقع — اكتب عنوانك بالتفصيل وخلاص.";
+    return;
+  }
+  status.className = "co-location-status";
+  status.textContent = "بنحدد موقعك…";
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      const { latitude, longitude } = pos.coords;
+      customerLocation = `https://www.google.com/maps?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`;
+      status.className = "co-location-status ok";
+      status.textContent = "تمام، اتحدد موقعك وهيتبعت مع الطلب ✓";
+    },
+    () => {
+      customerLocation = "";
+      status.className = "co-location-status";
+      status.textContent = "ما قدرناش نحدد الموقع — عادي، اكتب عنوانك بالتفصيل وكمل طلبك.";
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+  );
+});
+function buildWhatsAppMessage() {
+  const lines = [...order.values()].map((i) =>
+    `• ${i.name}${i.detail ? " (" + i.detail + ")" : ""} × ${i.qty} — ${fmtPrice(i.price * i.qty)}`);
+  const parts = [
+    "طلب جديد من موقع نص مشوي 🔥",
+    "",
+    ...lines,
+    "",
+    `الإجمالي: ${fmtPrice(orderTotalPrice())}`,
+    "حساب الأوردر غير شامل مصاريف التوصيل",
+    "",
+    `الاسم: ${$("#coName").value.trim()}`,
+    `رقم الموبايل: ${$("#coPhone").value.trim()}`,
+    `العنوان: ${$("#coAddress").value.trim()}`,
+  ];
+  const notes = $("#coNotes").value.trim();
+  if (notes) parts.push(`ملاحظات: ${notes}`);
+  if (customerLocation) parts.push(`موقعي الحالي: ${customerLocation}`);
+  return parts.join("\n");
+}
+$$("#checkoutForm input, #checkoutForm textarea").forEach((el) =>
+  el.addEventListener("input", () => { el.classList.remove("invalid"); $("#coError").textContent = ""; }));
+$("#submitOrder").addEventListener("click", () => {
+  const err = $("#coError");
+  const fields = [
+    [$("#coName"), (v) => v.trim().length >= 2, "اكتب اسمك"],
+    [$("#coPhone"), (v) => /^(\+?20)?01[0-9]{9}$/.test(v.replace(/[\s-]/g, "")), "اكتب رقم موبايل صحيح من 11 رقم يبدأ بـ01"],
+    [$("#coAddress"), (v) => v.trim().length >= 8, "اكتب عنوانك بالتفصيل"],
+  ];
+  err.textContent = "";
+  if (!order.size) { err.textContent = "سلتك فاضية — ضيف صنف الأول."; return; }
+  for (const [el, ok, msg] of fields) {
+    const valid = ok(el.value);
+    el.classList.toggle("invalid", !valid);
+    if (!valid) { err.textContent = msg; el.focus(); return; }
+  }
+  if (!WHATSAPP_NUMBER) {
+    err.textContent = "رقم واتساب المطعم لسه ما اتحددش — كلمنا على أي رقم من الرقمين تحت.";
+    toast("رقم واتساب المطعم غير محدد بعد");
+    return;
+  }
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsAppMessage())}`;
+  window.open(url, "_blank", "noopener");
+});
 
 $("#copyOrder").addEventListener("click", async (e) => {
   const btn = e.currentTarget, label = btn.textContent;

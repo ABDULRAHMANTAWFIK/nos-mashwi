@@ -36,3 +36,49 @@
 
 ## Official menu photos
 - `assets/menu-official-1.webp` and `assets/menu-official-2.webp`: the restaurant's own official menu pages, sent by the owner on 14 Dec 2026 (originals in the user media library), compressed to 900px WebP (~105KB each). All menu items/prices on the site are transcribed from these two images.
+
+## v14 menu item photos (one per item, 14 Dec 2026)
+Owner: «عدل كل الصور في المنيو لتتناسب مع كل اوردر». Each of the 31 items now
+has its own photo matching its main ingredient. New Pexels photos below
+(free commercial licence, same terms as above), downloaded, visually inspected,
+resized to 720px WebP q72, lazy-loaded. Generic licensed photos — **not** the
+restaurant's actual dishes.
+
+| File | Item | Pexels source |
+|---|---|---|
+| menu-sand-kofta.webp | ساندوتش كفتة | https://www.pexels.com/photo/32986492/ |
+| menu-sand-tarb.webp | ساندوتش طرب | https://www.pexels.com/photo/37080242/ |
+| menu-sand-liver.webp | ساندوتش كبدة | https://www.pexels.com/photo/34251051/ |
+| menu-sand-steak.webp | ساندوتش استيك | https://www.pexels.com/photo/19585044/ |
+| menu-sand-hawawshi.webp | حواوشي | https://www.pexels.com/photo/5639357/ |
+| menu-sand-hawawshi-mozz.webp | حواوشي موتزاريلا | https://www.pexels.com/photo/6170675/ |
+| menu-sand-chicken-kofta.webp | ساندوتش كفتة فراخ | https://www.pexels.com/photo/5643427/ |
+| menu-sand-doner.webp | ساندوتش استيك دونر | https://www.pexels.com/photo/18330027/ |
+| menu-sand-half.webp | ساندوتش 1/2 مشوي | https://www.pexels.com/photo/9207057/ |
+| menu-sand-furooj.webp | ساندوتش فروج | https://www.pexels.com/photo/5779364/ |
+| menu-weight-tarb.webp | طرب بالوزن | https://www.pexels.com/photo/36890236/ |
+| menu-weight-fillet.webp | استيك فلتو بالوزن | https://www.pexels.com/photo/13749941/ |
+| menu-meal-1.webp | وجبة شيش وكفتة فراخ وكبدة | https://www.pexels.com/photo/33233601/ |
+| menu-meal-2.webp | وجبة ربع فرخة وأرز وسلطات | https://www.pexels.com/photo/34463128/ |
+| menu-meal-3.webp | وجبة ربع فراخ وسيخ كفتة | https://www.pexels.com/photo/29259123/ |
+| menu-meal-4.webp | وجبة نص فراخ وأرز وسلطات ورايب | https://www.pexels.com/photo/27643013/ |
+| menu-meal-5.webp | وجبة نص فراخ وسيخ كفتة وويسكي | https://www.pexels.com/photo/17794709/ |
+| menu-meal-6.webp | وجبة ربع فراخ وكفتة وكفتة فراخ وويسكي | https://www.pexels.com/photo/32986489/ |
+| menu-box-akeel.webp | بوكس الأكيل | https://www.pexels.com/photo/32986488/ |
+| menu-box-half.webp | بوكس 1/2 مشوي | https://www.pexels.com/photo/32986495/ |
+| menu-box-tawfeer.webp | بوكس التوفير | https://www.pexels.com/photo/14457194/ |
+| menu-box-mazag.webp | بوكس المزاج | https://www.pexels.com/photo/10559044/ |
+| menu-drink-pepsi.webp | بيبسي | https://www.pexels.com/photo/8880727/ |
+| menu-drink-tea.webp | شاي على الفحم | https://www.pexels.com/photo/2013749/ |
+| menu-drink-whiskey.webp | ويسكي (كما هو مكتوب) | https://www.pexels.com/photo/7021520/ |
+| menu-drink-sunshine.webp | صن شاين | https://www.pexels.com/photo/5946599/ |
+| menu-drink-water.webp | مياه | https://www.pexels.com/photo/327090/ |
+
+Reused existing documented photos: chicken-skewers (ساندوتش شيش),
+kofta-skewers (كفتة بالوزن), grilled-chicken (فراخ بالوزن),
+mixed-platter (بوكس الشلة).
+Closest-honest matches (no exact Pexels photo found): حواوشي (ground-meat
+stuffed flatbread/pide), حواوشي موتزاريلا (cheese-stuffed bread, meat not
+visible), ساندوتش كبدة (sautéed liver-style strips with peppers/onions),
+طرب (glossy minced-meat skewers; caul-fat wrap not visible),
+ويسكي (generic chilled amber drink; item name kept as written, not interpreted).

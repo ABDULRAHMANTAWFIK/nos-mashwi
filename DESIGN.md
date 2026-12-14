@@ -324,3 +324,15 @@ scroll-progress deleted; header is a static sign bar at the top only. Hero word
 «½ مشوي» uses a solid fire-gradient fill instead of hollow outline. Mobile
 (≤960px) type switches to Almarai 400/700/800 (subset, media-gated); desktop
 keeps Changa/Rubik/Rakkas. Effects and perf11 optimisations retained.
+
+## v14 visit + hero copy + menu photos + cart/checkout
+Visit is a compact balanced card: two-line title, two-line address, 2×2 actions,
+horizontal illustrative map strip with pin/route/landmarks (captioned as
+illustrative). Hero copy is the owner-approved «أهلاً بيك في نص مشوي / نصك الحلو
+مشوي / على الفحم… الطعم بيكلم». Every menu item (31) has its own ingredient-
+matching licensed photo (PROVENANCE.md v14). A fixed bottom cart/checkout bar
+(owner request — the only fixed chrome besides intro/drawer) shows count/total;
+the item photo flies in an arc into it on add. Checkout collects name, mobile,
+detailed address, optional notes and optional current location, shows
+«حساب الأوردر غير شامل مصاريف التوصيل», and submits via WhatsApp deep link
+(number pending owner choice; single `WHATSAPP_NUMBER` constant in app.js).

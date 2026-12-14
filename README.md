@@ -88,3 +88,34 @@ https://abdulrahmantawfik.github.io/nos-mashwi/
 - Deleted: mobile bottom bar (اتصل بينا/المنيو/طلبي), header nav row (المنيو/البوكسات/زورونا), scroll-progress bar, floating toast. Header is static at the top only (position:relative) and scrolls away; only the intro and order drawer are fixed, when opened intentionally. Fly-to-cart only flies when the header cart is visible, otherwise the add button confirms in-card («اتضافت لطلبك ✓»).
 - Mobile font changed to **Almarai** (400/700/800, self-hosted subset WOFF2 ~47KB each, SIL OFL, google/fonts ofl/almarai) for headings, text, buttons and menu at ≤960px; desktop keeps Changa/Rubik/Rakkas and never downloads Almarai (media-gated @font-face).
 - Verified in Chromium at 360×740, 390×844, 430×932, 1440×900: zero JS errors, zero horizontal overflow, header relative, no nav/mobile-bar/progress in DOM, Almarai computed on mobile and Changa/Rubik on desktop, add-to-cart confirmation + count work. Screenshots `screenshots/v13-*`.
+
+## v14 visit redesign + hero copy + menu photos + fixed cart/checkout (visit14)
+- Owner: «اللاي اوت بايظ هنا» (visit section screenshots). Visit redesigned compact:
+  smaller two-line title, address in two compact lines, 2×2 action grid at every
+  width (call buttons label+number, map/Facebook beside them), horizontal
+  illustrative map strip (pin, animated route, street + landmark labels,
+  "رسم توضيحي" caption — not a geographic map). Mobile section height
+  1162px → ~695-718px; desktop two balanced columns.
+- Hero copy (owner-approved): «أهلاً بيك في نص مشوي» / «نصك الحلو مشوي» /
+  «على الفحم… الطعم بيكلم ½ مشوي» / «من أول سيخ كفتة لآخر بوكس شلة، كل حاجة
+  بتتعمل على النار وبتتقدم سخنة. شوف المنيو، اختار طلبك، وسيب الباقي علينا.»
+- Menu photos: one photo per item (31) matching its main ingredient; 27 new
+  Pexels photos (720px WebP q72, lazy) + 4 reused documented ones; see
+  PROVENANCE.md v14 table incl. closest-honest matches (حواوشي/موتزاريلا/كبدة/طرب/ويسكي).
+- Fixed cart/checkout bar always visible while scrolling (owner request; only
+  the cart is fixed — header/nav remain static): item count + total +
+  «إتمام الطلب», pulses on add. Item photo flies in an arc from the card into
+  the cart bar (reduced-motion: pulse only).
+- Checkout drawer: items/qty/edit/delete, total, visible note «حساب الأوردر
+  غير شامل مصاريف التوصيل», name + mobile + detailed address + optional notes,
+  optional «استخدم موقعي الحالي» (geolocation; success stores a Google Maps
+  link, denial never blocks the order). «إتمام الطلب على واتساب» validates
+  name/phone/address/items then opens wa.me with a formatted Arabic message
+  incl. items, total, delivery note, customer data and location link if given.
+- **WhatsApp number pending owner choice** between 01112030721 and 01042436767:
+  single constant `WHATSAPP_NUMBER` at the top of the checkout block in app.js;
+  until set, submit shows a clear message and call numbers remain available.
+- Verified in Chromium at 360×740, 390×844, 430×932, 1440×900: zero JS errors,
+  zero horizontal overflow, all 31 item photos load with correct mapping,
+  fly-to-cart, qty edit, validation, geolocation grant + denial, WhatsApp
+  message content incl. location link. Screenshots `screenshots/v14-*`.
