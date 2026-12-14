@@ -304,3 +304,9 @@ motion:
 - **خطوط جديدة تماماً:** Changa 700/800 للعناوين والأزرار والتبويبات، Rubik 400/600/800 للنصوص، Rakkas للشعار الفرعي والكلمات المميزة في عناوين الأقسام. WOFF2 محلية من google/fonts برخصة OFL 1.1 موثقة بملفات `*-OFL.txt`، وحُذفت Cairo/Amiri نهائياً.
 - **حماية المستخدم:** زر «تخطي الدخلة» واضح، النقر/اللمس/Escape ينهيها، إخفاء تلقائي حتمي حتى دون JS، و`prefers-reduced-motion` يتجاوزها فوراً ويظهر المحتوى مباشرة.
 - كسر كاش قوي `?v=intro4` للأصول حتى لا تظهر نسخة قديمة.
+
+## Official menu + arch fix (v5/v6)
+- Price is a first-class card element: large gold Changa number + جنيه; weight chips carry their own price (كيلو 700 ج) and the card price pops on change.
+- Cart lines show unit × qty = line total; drawer footer has a dark total bar; copied order includes line totals and grand total.
+- Official menu photos live in a collapsible reference block under the menu grid, never replacing the text menu.
+- Hero arch: logo card raised (bottom 1.9rem desktop / 1.35rem mobile) and narrowed (inset-inline 16%/14%); red badge moved to a safe top corner (84px desktop / 66px mobile), never covering the 1/2. Motion simplified to the slow photo zoom only — arch float, pointer tilt, scroll parallax, badge rock/translate removed.

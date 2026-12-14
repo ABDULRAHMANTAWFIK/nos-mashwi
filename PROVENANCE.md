@@ -33,3 +33,6 @@
 اللوجو الرسمي منفصل عن هذه الصور: مصدره ملف أرسله بشمهندس عبدالرحمن
 (`~/workspace/user/media_library/image/image-daf18d80.png`)، ويستخدم كما هو
 دون إعادة رسم أو تغيير ألوان، مع نسخة شفافة مقصوصة من الأصل.
+
+## Official menu photos
+- `assets/menu-official-1.webp` and `assets/menu-official-2.webp`: the restaurant's own official menu pages, sent by the owner on 14 Dec 2026 (originals in the user media library), compressed to 900px WebP (~105KB each). All menu items/prices on the site are transcribed from these two images.
