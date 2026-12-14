@@ -155,3 +155,5 @@
 - [x] حذف «حكايتنا» و«من قلب النار» وروابطهما وتنظيف JS الخاص بهما.
 - [x] هيدر جديد عائم زجاجي + حقوق المطوّر في الفوتر + هيرو موبايل معاد بناؤه ولقطات 360/390/430/1440.
 - [x] v10/v11: علاج اللاج مع بقاء كل الإيفيكتات ظاهرة على الموبايل، كسر كاش perf11، أول تحميل 1.22MB→0.56MB تقريباً.
+
+- [x] v12: visual layout audit at 360/390/430/1440, unified container/alignment, new full-width sign header, wrapped tabs, equal cards, anchor scroll-padding, screenshots `screenshots/layout12-*`, republish `?v=layout12`.

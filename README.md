@@ -74,3 +74,10 @@ https://abdulrahmantawfik.github.io/nos-mashwi/
 - حُذف قسما «حكايتنا» و«من قلب النار» بالكامل بروابطهما، وأعيد تصميم الهيدر كهيدر عائم زجاجي فحمي بخط جمر سفلي، وأُضيفت حقوق المطوّر في الفوتر: «تم التطوير بواسطة eng abdulrahman tawfik» مرتبطة بواتسابه.
 - أُعيد بناء هيرو الموبايل: عنوان لا يُقص عند 360px، أزرار جنباً إلى جنب، قوس متناسب، وحركة واحدة هادئة.
 - v10/v11 أداء بلا حذف إيفيكتات: كل الإيفيكتات باقية (دخلة، شرر، دخان، توهج، بارالاكس، ميلان، مغناطيسية، شريط متحرك، طيران سلة) وظاهرة على الموبايل؛ عولج اللاج بقص الخطوط عربي/لاتيني (610KB→175KB)، صور هيرو responsive (800/1200)، لوجو WebP (142KB→32KB)، كانفس شرر بسبرايت جاهز بدل shadowBlur وDPR أقل على الموبايل، إلغاء blur الدخان وmix-blend، وتخزين مستطيل الهيرو بدل قراءة layout كل إطار. أول تحميل تقريبي 1.22MB→0.56MB.
+
+## v12 layout + sign header (layout12)
+- Full-width charcoal sign header with neon arch edge; mobile uses two organised rows (brand/actions, then segmented nav).
+- Unified 1240px container/gutter and consistent RTL alignment across hero, menu, boxes, visit and footer.
+- Menu tabs wrap instead of clipping; dish cards are equal-height flex columns; box content is bottom-aligned.
+- Anchor offset uses `scroll-padding-top` so section titles never hide under the fixed header.
+- All effects and the perf11 optimisations are retained.

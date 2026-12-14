@@ -314,3 +314,6 @@ motion:
 - Sections now: hero, menu, boxes, visit. Story and gallery sections removed at owner request.
 - Footer developer credit badge with animated fire-gradient name linking to the developer WhatsApp; static under reduced-motion.
 - Perf v10/v11: all effects retained and re-enabled on mobile (badge rock, arch zoom/float, ghost float, hero ken-burns, glow breathe, smoke drift, ember bed, touch tilt on arch); lag fixed via font subsetting, responsive hero images, WebP logo, canvas sprite particles, no animated blur/mix-blend, cached hero rect. Cache-bust `?v=perf11`.
+
+## v12 layout system
+Container 1240px, one gutter token, start-aligned section heads, centred mobile hero stack, wrapped menu tabs, equal-height dish cards, bottom-aligned box cards, full-width sign header (two rows on mobile), scroll-padding for anchors. Effects unchanged; transform/opacity only.
