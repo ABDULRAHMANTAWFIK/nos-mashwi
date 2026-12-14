@@ -440,9 +440,7 @@ if (!reduced && finePointer) {
     });
     btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
   });
-  $$(".story-card").forEach((c) => tiltify(c, 5, -10));
   $$(".box-card").forEach((c) => tiltify(c, 6, -10));
-  $$(".g-card").forEach((c) => tiltify(c, 6, -8));
 }
 
 /* drag rows with inertia (mouse); touch keeps native scroll + snap */
@@ -481,28 +479,11 @@ function dragRow(row) {
   });
   row.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 }
-dragRow($("#galleryRow"));
 dragRow($("#boxesRow"));
 
-/* gallery cards swell near centre + gentle image parallax on scroll */
+/* gentle image parallax on scroll */
 if (!reduced) {
-  const galleryRow = $("#galleryRow"), gCards = $$(".g-card", galleryRow);
-  let gTick = false;
-  const galleryScale = () => {
-    const mid = galleryRow.getBoundingClientRect().left + galleryRow.clientWidth / 2;
-    gCards.forEach((card) => {
-      const r = card.getBoundingClientRect();
-      const d = Math.min(Math.abs(r.left + r.width / 2 - mid) / (galleryRow.clientWidth / 2), 1);
-      card.style.setProperty("--g-scale", (1.07 - d * .1).toFixed(3));
-    });
-    gTick = false;
-  };
-  galleryRow.addEventListener("scroll", () => {
-    if (!gTick) { gTick = true; requestAnimationFrame(galleryScale); }
-  }, { passive: true });
-  requestAnimationFrame(galleryScale);
-
-  const parallaxImgs = $$(".story-photo img,.g-card img,.box-photo");
+  const parallaxImgs = $$(".box-photo");
   let pTick = false;
   const imgParallax = () => {
     parallaxImgs.forEach((img) => {
@@ -625,12 +606,14 @@ addEventListener("load", () => movePill($(".tab-btn.active")));
     if (finished) return;
     finished = true;
     document.body.classList.remove("intro-lock");
+    scrollTo(0, 0);
     document.body.classList.add("intro-done");
     if (skipped) document.body.classList.add("intro-skipped");
     el.classList.add("done");
     setTimeout(() => el.remove(), 750);
   };
-  el.addEventListener("pointerdown", () => finish(true));
+  el.addEventListener("pointerdown", (e) => { e.preventDefault(); finish(true); });
+  el.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); }, true);
   addEventListener("keydown", (e) => {
     if (e.key === "Escape" || e.key === "Enter" || e.key === " ") finish(true);
   }, { once: true });
