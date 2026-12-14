@@ -10,7 +10,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{
-  font-family:"Cairo","Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;
+  font-family:"Rubik","Segoe UI",Tahoma,sans-serif;
   background:var(--cream); color:var(--ink);
   overflow-x:clip; line-height:1.7;
 }
@@ -159,7 +159,7 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 section{padding:clamp(4rem,9vw,7rem) clamp(1.2rem,6vw,5.5rem)}
 .section-head{max-width:44rem;margin-bottom:3rem}
 .section-head h2{font-size:clamp(2.4rem,6vw,4.3rem);font-weight:900;line-height:1.2;margin:.5rem 0 .8rem}
-.section-head h2 em{font-family:"Amiri",serif;font-style:italic;font-weight:400;color:var(--ember)}
+.section-head h2 em{font-family:"Rakkas",serif;font-style:normal;font-weight:400;color:var(--ember)}
 .section-head p{color:var(--muted);font-size:1.08rem}
 .section-head.light h2{color:var(--cream)}
 .section-head.light p{color:#cdbca4}
@@ -258,7 +258,7 @@ section{padding:clamp(4rem,9vw,7rem) clamp(1.2rem,6vw,5.5rem)}
   align-items:center;background:var(--paper);border-radius:40px;
   padding:clamp(2rem,5vw,4rem);box-shadow:var(--shadow);border:1px solid rgba(60,35,10,.08)}
 .visit-copy h2{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;line-height:1.2;margin:.5rem 0 1rem}
-.visit-copy h2 em{font-family:"Amiri",serif;font-style:italic;font-weight:400;color:var(--ember)}
+.visit-copy h2 em{font-family:"Rakkas",serif;font-style:normal;font-weight:400;color:var(--ember)}
 .visit-copy address{font-style:normal;font-size:1.15rem;color:var(--muted);font-weight:700;margin-bottom:1.8rem}
 .visit-actions{display:flex;flex-wrap:wrap;gap:.7rem}
 .visit-arch{justify-self:center;width:min(340px,86vw)}
@@ -635,4 +635,189 @@ body.loaded .ember-line span{animation:emberTravel 3.4s ease-in-out 2s infinite}
   .story-photo img,.g-card img{transform:none!important}
   .ember-line{transform:scaleX(1)!important}
   .dish{animation:none!important}
+}
+
+/* ===== v4: new type system (Changa/Rubik/Rakkas) + cinematic intro + new hero ===== */
+:root{--font-display:"Changa","Rubik",sans-serif;--font-text:"Rubik","Segoe UI",Tahoma,sans-serif;--font-accent:"Rakkas","Changa",serif}
+body{font-family:var(--font-text)}
+h1,h2,h3,.btn,.call-btn,.order-btn,.tab-btn,.add-btn,.size-chip,.marquee-track,.eyebrow,
+.stat strong,.dish h3,.box-card h3,.story-card h3,.drawer-head h2,.mobile-bar a,.mobile-bar button,
+.hero-badge,.g-card figcaption,.arch-photo figcaption,.dish-cat,.hero-chips li,.main-nav,.footer-tag{
+  font-family:var(--font-display);letter-spacing:0}
+.section-head h2,.visit-copy h2{font-weight:800;line-height:1.08;font-size:clamp(2.7rem,6.4vw,4.8rem)}
+.section-head h2 em,.visit-copy h2 em{font-family:var(--font-accent);font-style:normal;font-weight:400;
+  font-size:1.14em;line-height:1;color:var(--ember)}
+.btn,.call-btn,.add-btn{font-weight:700;font-size:1.08rem}
+.marquee-track{font-weight:800;font-size:1.55rem}
+.dish h3{font-size:1.42rem;font-weight:800}
+.box-card h3{font-size:2.3rem;font-weight:800}
+.story-card h3{font-size:1.65rem;font-weight:800}
+.stat strong{font-weight:800}
+.hero-kicker{font-family:var(--font-accent);font-size:clamp(1.5rem,3vw,2.1rem);color:var(--gold);
+  line-height:1.2;margin-bottom:.2rem;text-shadow:0 3px 18px rgba(0,0,0,.8)}
+
+/* ---- new hero composition: giant stacked title + photo strip ---- */
+.hero{grid-template-columns:1.28fr .72fr;gap:clamp(1rem,3vw,3rem);padding-bottom:9.5rem}
+.hero-title{font-family:var(--font-display);font-weight:800;
+  font-size:clamp(4.6rem,11.5vw,10.5rem);line-height:.98;margin:.4rem 0 1.1rem}
+.hero-title .word.line{display:block;overflow:hidden;padding-block:.1em;margin-block:-.1em}
+.hero-title .word.line>span{display:inline-block;transform:translateY(118%) rotate(3deg);
+  animation:wordUp .95s var(--ease) forwards}
+.hero-title .word.line:nth-child(1)>span{animation-delay:2.62s}
+.hero-title .word.line:nth-child(2)>span{animation-delay:2.8s}
+.hero-title .word.line:nth-child(3)>span{animation-delay:2.98s}
+.hero-title .outline>span{color:transparent;-webkit-text-stroke:3px rgba(247,238,222,.85);
+  text-shadow:none}
+.hero-arch-wrap{width:min(410px,90vw)}
+.hero-strip{position:absolute;z-index:2;inset-inline:0;bottom:0;height:104px;display:flex;overflow:hidden;
+  border-top:3px solid rgba(245,181,63,.5)}
+.hero-strip img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;filter:saturate(1.1)}
+.hero-strip::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(10,6,4,.55),transparent 55%,rgba(10,6,4,.35))}
+.scroll-hint{bottom:7.6rem}
+body:not(.intro-done) .hero .reveal{transition-delay:2.85s}
+body:not(.intro-done) .hero-arch-wrap{transition-delay:2.95s}
+body:not(.intro-done) .ember-line{animation-delay:3.35s}
+body.intro-skipped .hero-title .word.line:nth-child(1)>span{animation-delay:.05s!important}
+body.intro-skipped .hero-title .word.line:nth-child(2)>span{animation-delay:.2s!important}
+body.intro-skipped .hero-title .word.line:nth-child(3)>span{animation-delay:.35s!important}
+body.intro-skipped .hero .reveal,body.intro-skipped .hero-arch-wrap{transition-delay:.1s!important}
+body.intro-skipped .ember-line{animation-delay:.55s!important}
+
+/* ---- cinematic intro ---- */
+.intro{position:fixed;inset:0;z-index:300;overflow:hidden;background:#070403;
+  animation:introGone .55s ease 3.05s forwards}
+@keyframes introGone{to{opacity:0;visibility:hidden;pointer-events:none}}
+.intro-door{position:absolute;top:0;bottom:0;width:50.5%;z-index:1;
+  background:
+    radial-gradient(70% 45% at 50% 88%,rgba(249,115,22,.34),transparent 70%),
+    linear-gradient(180deg,#0d0805,#17100a 55%,#0a0603);
+  animation:doorOpen .7s cubic-bezier(.7,0,.25,1) 2.5s forwards}
+.door-start{inset-inline-start:0;border-inline-end:2px solid rgba(245,181,63,.35)}
+.door-end{inset-inline-end:0;border-inline-start:2px solid rgba(245,181,63,.35);animation-name:doorOpenEnd}
+@keyframes doorOpen{to{transform:translateX(102%)}}
+@keyframes doorOpenEnd{to{transform:translateX(-102%)}}
+[dir="rtl"] .door-start{animation-name:doorOpenEnd}
+[dir="rtl"] .door-end{animation-name:doorOpen}
+.intro-stage{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:.4rem;padding:1rem;text-align:center;
+  animation:stageOut .5s ease 2.45s forwards}
+@keyframes stageOut{to{opacity:0;transform:scale(1.06)}}
+.intro-neon{font-family:var(--font-display);font-weight:800;line-height:.9;
+  font-size:clamp(6rem,22vw,11rem);color:#ff3b1f;opacity:0;
+  text-shadow:0 0 6px #ff5a2a,0 0 22px rgba(255,59,31,.95),0 0 54px rgba(230,59,18,.8),0 0 110px rgba(230,59,18,.55);
+  animation:neonOn 1.15s steps(1,end) 1.42s forwards}
+@keyframes neonOn{
+  0%{opacity:0}8%{opacity:1}16%{opacity:.15}26%{opacity:1}34%{opacity:.3}
+  46%{opacity:1}58%{opacity:.55}70%,100%{opacity:1}}
+.intro-grill{position:relative;width:min(560px,86vw);margin-top:-.6rem;
+  animation:grillShake 1.75s linear .3s both}
+@keyframes grillShake{
+  0%,4%{transform:none}6%{transform:translateY(5px)}9%{transform:none}
+  21%{transform:none}23%{transform:translateY(5px)}26%{transform:none}
+  38%{transform:none}40%{transform:translateY(6px)}43%{transform:none}
+  55%{transform:none}57%{transform:translateY(6px)}61%{transform:none}100%{transform:none}}
+.intro-skewer{height:clamp(44px,9vw,64px);border-radius:16px;overflow:hidden;opacity:0;
+  margin-top:-14px;border:2px solid rgba(245,181,63,.45);
+  box-shadow:0 18px 38px rgba(0,0,0,.65),0 0 26px rgba(249,115,22,.35);
+  animation:skewerDrop .42s cubic-bezier(.3,1.35,.5,1) forwards}
+.intro-skewer img{width:100%;height:100%;object-fit:cover}
+.sk1{animation-delay:.32s;transform-origin:50% 100%}
+.sk1 img{object-position:center 30%}
+.sk2{animation-delay:.62s}.sk2 img{object-position:center 55%}
+.sk3{animation-delay:.92s}.sk3 img{object-position:center 42%}
+.sk4{animation-delay:1.22s}.sk4 img{object-position:center 68%}
+@keyframes skewerDrop{
+  0%{opacity:0;transform:translateY(-68vh) rotate(-8deg) scale(1.04)}
+  62%{opacity:1;transform:translateY(0) rotate(1.5deg) scaleY(.9)}
+  82%{transform:translateY(-7px) rotate(-.6deg) scaleY(1.03)}
+  100%{opacity:1;transform:none}}
+.intro-coals{height:34px;margin-top:-8px;border-radius:50%;
+  background:
+   radial-gradient(60px 20px at 18% 60%,#ffb03a,rgba(230,59,18,.85) 55%,transparent 75%),
+   radial-gradient(80px 24px at 46% 55%,#ffd27a,rgba(249,115,22,.9) 55%,transparent 75%),
+   radial-gradient(64px 20px at 76% 60%,#ffb03a,rgba(230,59,18,.85) 55%,transparent 75%);
+  animation:coalFlare 2.4s ease-in-out .2s both}
+@keyframes coalFlare{0%{opacity:.25;transform:scaleY(.6)}35%{opacity:1;transform:scaleY(1.25)}
+  60%{opacity:.8}100%{opacity:1;transform:scaleY(1)}}
+.intro-sparks{position:absolute;inset:auto 0 -6px 0;height:0;pointer-events:none}
+.intro-sparks i{position:absolute;bottom:0;width:6px;height:6px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#fff3d6,#ffb03a 55%,rgba(230,59,18,0) 78%);
+  animation:sparkBurst .8s ease-out forwards}
+@keyframes sparkBurst{
+  0%{opacity:0;transform:translate(0,0) scale(1)}
+  18%{opacity:1}
+  100%{opacity:0;transform:translate(var(--sx,30px),var(--sy,-120px)) scale(.35)}}
+.intro-emberline{position:relative;width:min(520px,82vw);height:5px;border-radius:99px;margin-top:.9rem;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--ember-2),var(--ember),transparent);
+  transform:scaleX(0);animation:emberLineIn .55s var(--ease) .05s forwards}
+.intro-logo{background:rgba(255,250,240,.97);border-radius:24px;padding:.55rem 1.3rem .3rem;
+  width:min(330px,74vw);opacity:0;margin-top:.7rem;
+  box-shadow:0 24px 54px rgba(0,0,0,.6),0 0 44px rgba(249,115,22,.45);
+  animation:logoStamp .55s cubic-bezier(.3,1.4,.5,1) 1.78s forwards}
+.intro-logo img{width:100%}
+@keyframes logoStamp{
+  0%{opacity:0;transform:scale(2.3) rotate(-7deg)}
+  62%{opacity:1;transform:scale(.94) rotate(1.5deg)}
+  100%{opacity:1;transform:none}}
+.intro-tag{font-family:var(--font-accent);font-size:clamp(1.7rem,5.5vw,2.5rem);color:#ffe9c4;
+  line-height:1.25;opacity:0;text-shadow:0 3px 20px rgba(0,0,0,.85);
+  animation:tagIn .6s var(--ease) 2.02s forwards}
+@keyframes tagIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.intro-skip{position:absolute;z-index:3;bottom:max(1.2rem,env(safe-area-inset-bottom));inset-inline-end:1.2rem;
+  font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--cream);
+  border:2px solid rgba(247,238,222,.65);border-radius:99px;padding:.55rem 1.3rem;
+  background:rgba(18,12,8,.55);animation:tagIn .5s ease .15s both}
+.intro-skip:hover{background:var(--ember);border-color:var(--ember);color:#fff}
+.intro.done{animation:introGone .5s ease .12s forwards}
+.intro.done .intro-door{animation-duration:.55s;animation-delay:0s}
+.intro.done .intro-stage{animation:stageOut .35s ease forwards}
+.intro.hold,.intro.hold *{animation-play-state:paused!important}
+body.intro-lock{overflow:hidden}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;padding-bottom:8.2rem}
+  .hero-title{font-size:clamp(3.9rem,17.5vw,6rem)}
+  .hero-strip{height:76px}
+  .scroll-hint{display:none}
+  .intro-neon{font-size:clamp(5.4rem,30vw,8rem)}
+}
+@media(max-width:480px){
+  .hero-title{font-size:clamp(3.35rem,16.8vw,4.4rem)}
+  .section-head h2,.visit-copy h2{font-size:2.55rem}
+  .dish h3{font-size:1.18rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .intro{display:none!important}
+  .hero-title .word.line>span{transform:none!important;animation:none!important}
+  body:not(.intro-done) .hero .reveal{transition-delay:0s!important}
+}
+
+/* v4 fixes after visual review */
+.hero-title{font-size:clamp(4.2rem,9.2vw,8.6rem)}
+.hero-title .word.line>span{white-space:nowrap}
+.hero{padding-top:7.2rem}
+.intro-door{border-color:rgba(245,181,63,.14)}
+body.intro-skipped .hero .reveal{opacity:1!important;transform:none!important;transition-duration:.55s!important}
+body.intro-skipped .hero-chips li{opacity:1!important;transform:none!important}
+@media(max-width:960px){
+  .hero{padding-top:6.2rem}
+  .hero-arch-wrap{width:min(310px,86vw)}
+  .arch-photo{aspect-ratio:4/3.1}
+}
+
+/* v4 fixes 2: doors reveal hero; hero reveals wait for intro, with no-JS fallback */
+.intro{background:transparent}
+body:not(.intro-done) .hero .reveal,body:not(.intro-done) .hero-arch-wrap{
+  opacity:0!important;transition:none!important;
+  animation:revealFallback .9s var(--ease) 3.7s forwards}
+@keyframes revealFallback{to{opacity:1;transform:none}}
+body.intro-done .hero .reveal{transition-delay:.15s}
+body.intro-done .hero-sub{transition-delay:.55s}
+body.intro-done .hero-ctas{transition-delay:.7s}
+body.intro-done .hero-chips{transition-delay:.85s}
+body.intro-done .hero-arch-wrap{transition-delay:.35s}
+@media (prefers-reduced-motion:reduce){
+  body:not(.intro-done) .hero .reveal,body:not(.intro-done) .hero-arch-wrap{
+    opacity:1!important;animation:none!important}
 }

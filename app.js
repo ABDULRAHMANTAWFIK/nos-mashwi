@@ -581,3 +581,46 @@ requestAnimationFrame(() => {
 });
 addEventListener("resize", () => movePill($(".tab-btn.active")));
 addEventListener("load", () => movePill($(".tab-btn.active")));
+
+/* ---------- cinematic intro v4: skip / auto-dismiss / sparks ---------- */
+(function intro() {
+  const el = $("#intro");
+  if (!el) return;
+  const params = new URLSearchParams(location.search);
+  if (reduced || params.has("skipintro")) {
+    el.remove();
+    document.body.classList.add("intro-done", "intro-skipped");
+    return;
+  }
+  document.body.classList.add("intro-lock");
+  const sparksBox = $("#introSparks");
+  if (sparksBox) {
+    const drops = [0.62, 0.92, 1.22, 1.52]; // skewer landing moments (s)
+    drops.forEach((t) => {
+      for (let i = 0; i < 9; i++) {
+        const s = document.createElement("i");
+        s.style.left = 12 + Math.random() * 76 + "%";
+        s.style.setProperty("--sx", (Math.random() * 150 - 75).toFixed(0) + "px");
+        s.style.setProperty("--sy", (-70 - Math.random() * 110).toFixed(0) + "px");
+        s.style.animationDelay = t + Math.random() * 0.08 + "s";
+        sparksBox.appendChild(s);
+      }
+    });
+  }
+  let finished = false;
+  const finish = (skipped) => {
+    if (finished) return;
+    finished = true;
+    document.body.classList.remove("intro-lock");
+    document.body.classList.add("intro-done");
+    if (skipped) document.body.classList.add("intro-skipped");
+    el.classList.add("done");
+    setTimeout(() => el.remove(), 750);
+  };
+  el.addEventListener("pointerdown", () => finish(true));
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" || e.key === "Enter" || e.key === " ") finish(true);
+  }, { once: true });
+  if (params.has("introhold")) el.classList.add("hold");
+  else setTimeout(() => finish(false), 3450); // hard guarantee: never trap the user
+})();
