@@ -1288,3 +1288,23 @@ html{scroll-padding-top:16px}
 @media(prefers-reduced-motion:reduce){
   .cart-bar.pulse,.cart-count.bump{animation:none!important}
 }
+
+/* ===== v15: menu photos never blank + checkout drawer scrolls =====
+   Warm ember placeholder behind every dish/box photo while it loads, so a
+   card is never an empty black rectangle. Photos start loading 800px ahead
+   (app.js photoIO) and the first row of each tab is eager. */
+.dish-photo{background:radial-gradient(120% 140% at 50% 0%,#5a3a1e 0%,#3a2614 55%,#241708 100%)}
+.box-card{background:linear-gradient(165deg,#4a2f18,#241708)}
+/* Drawer: head/foot fixed inside the drawer, body is the only scroller.
+   min-height:0 lets the flex body actually shrink and scroll instead of
+   growing under the footer and hiding address/notes/location fields. */
+.drawer-head,.drawer-foot{flex:0 0 auto}
+.drawer-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch}
+.drawer-foot{padding:.9rem 1.5rem 1.1rem;gap:.6rem}
+@media(max-width:640px){
+  .drawer-head{padding:1rem 1.2rem}
+  .drawer-body{padding:1rem 1.2rem}
+  .drawer-foot{padding:.8rem 1.2rem 1rem}
+  .btn-whatsapp{min-height:50px}
+}

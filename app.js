@@ -239,9 +239,11 @@ addEventListener("keydown", (e) => { if (e.key === "Escape") setDrawer(false); }
 
 
 /* ---------- checkout: customer data + optional location + WhatsApp ---------- */
-/* Restaurant WhatsApp number (international format, no +).
-   TODO(owner): choose between 201112030721 and 201042436767. */
-const WHATSAPP_NUMBER = "";
+/* WhatsApp order number (international format, no +).
+   TEMPORARY trial number: the owner's own 01122766913, because the
+   restaurant numbers 01112030721 / 01042436767 have no WhatsApp.
+   Replace with the restaurant's WhatsApp number when available. */
+const WHATSAPP_NUMBER = "201122766913";
 let customerLocation = "";
 $("#coLocate").addEventListener("click", () => {
   const status = $("#coLocationStatus");
@@ -367,7 +369,7 @@ function renderMenu(key, query = "") {
     return `
     <article class="dish" style="animation-delay:${n * 70}ms">
       <figure class="dish-photo">
-        <img src="assets/photos/${photo}.webp" alt="${PHOTO_ALT[photo]}" width="800" height="560" loading="lazy" decoding="async">
+        <img src="assets/photos/${photo}.webp" alt="${PHOTO_ALT[photo]}" width="800" height="560" loading="${n < 4 ? "eager" : "lazy"}" decoding="async">
         ${q ? `<span class="dish-cat">${cat.label}</span>` : ""}
       </figure>
       <h3>${name}</h3>
@@ -382,6 +384,24 @@ function renderMenu(key, query = "") {
     </article>`;
   }).join("");
   attachTilt();
+  observeDishPhotos();
+}
+
+/* Start loading menu/box photos well before they enter the viewport so a
+   fast scroll never lands on an empty black card. Native lazy loading alone
+   only begins near the viewport; flipping to eager at 800px ahead keeps the
+   initial page light while guaranteeing photos are ready when seen. */
+const photoIO = ("IntersectionObserver" in window) ? new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    const img = en.target.tagName === "IMG" ? en.target : en.target.querySelector("img");
+    if (img && img.loading === "lazy") img.loading = "eager";
+    photoIO.unobserve(en.target);
+  });
+}, { rootMargin: "800px 400px" }) : null;
+function observeDishPhotos() {
+  if (!photoIO) return;
+  $$("#menuGrid .dish-photo, #boxesRow .box-card").forEach((el) => photoIO.observe(el));
 }
 tabsEl.addEventListener("click", (e) => {
   const btn = e.target.closest(".tab-btn");
@@ -454,7 +474,7 @@ function attachTilt() {
 
 /* ---------- boxes row ---------- */
 $("#boxesRow").innerHTML = MENU.boxes.items.map(([name, desc, price], i) => `
-  <article class="box-card reveal" style="transition-delay:${i * 90}ms">
+  <article class="box-card">
     <img class="box-photo" src="assets/photos/${photoFor("boxes", i)}.webp" alt="${PHOTO_ALT[photoFor("boxes", i)]}" width="800" height="1000" loading="lazy" decoding="async">
     <span class="box-shade" aria-hidden="true"></span>
     <span class="box-num" aria-hidden="true">${i + 1}</span>
@@ -481,7 +501,7 @@ const io = new IntersectionObserver((entries) => {
     if (en.target.hasAttribute("data-count")) runCounter(en.target);
     io.unobserve(en.target);
   });
-}, { threshold: 0.18 });
+}, { threshold: 0.05, rootMargin: "120px 0px" });
 $$(".reveal").forEach((el) => io.observe(el));
 
 function runCounter(el) {
