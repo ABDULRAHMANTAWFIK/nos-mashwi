@@ -866,3 +866,80 @@ body.intro-done .hero-arch-wrap{transition-delay:.35s}
   .hero-badge{display:grid;width:66px;height:66px;font-size:.66rem;top:1.55rem;inset-inline-end:.55rem}
   .arch-logo{bottom:1.35rem;inset-inline:14%}
 }
+
+/* v7: mobile hero rebuilt (owner: "ع الموبايل بايظ خالص").
+   Root causes: title clamp min 4.2rem clipped at 360px, hero 1160px tall
+   pushed the arch below the fold, stacked full-width CTAs, rotated kicker
+   colliding with the ghost ½. Mobile now: compact centred stack, title fits,
+   CTAs side by side, arch right after chips, no conflicting motion. */
+@media(max-width:640px){
+  .hero{padding:5.4rem 1rem 6.4rem;gap:.4rem;min-height:auto}
+  .hero-copy{max-width:100%}
+  .hero-kicker{font-size:1.35rem;transform:none;margin:0 0 .15rem}
+  .hero .eyebrow{font-size:.85rem;justify-content:center;margin:0}
+  .hero-title{font-size:clamp(2.55rem,12.6vw,3.3rem);line-height:1.08;margin:.35rem 0 .7rem}
+  .hero-title .word.line>span{white-space:nowrap}
+  .ember-line{margin:.1rem auto .9rem;width:min(260px,70%)}
+  .hero-sub{font-size:.98rem;line-height:1.75;max-width:21rem}
+  .hero-ctas{flex-wrap:nowrap;gap:.55rem;margin:1.1rem 0 1rem}
+  .hero-ctas .btn{flex:1 1 0;padding:.78rem .4rem;font-size:.98rem;white-space:nowrap}
+  .hero-chips{gap:.4rem;justify-content:center}
+  .hero-chips li{font-size:.8rem;padding:.24rem .68rem}
+  .hero-arch-wrap{width:min(300px,84vw);margin-top:1.15rem}
+  .arch-photo{aspect-ratio:4/3.15}
+  .arch-logo{bottom:1.15rem;inset-inline:15%;padding:.45rem .7rem .3rem}
+  .hero-badge{width:60px;height:60px;font-size:.62rem;top:1.35rem;inset-inline-end:.5rem}
+  .hero-ghost{font-size:10rem;top:6.5rem;opacity:.26;animation:none}
+  .hero-strip{height:62px}
+  .scroll-hint{display:none}
+  .arch-photo img{animation:none}
+}
+
+/* v8: floating glass sign header + developer credit badge */
+.topbar{inset-block-start:.7rem;inset-inline:clamp(.6rem,2.5vw,2rem);
+  border-radius:24px;border:1px solid rgba(245,181,63,.32);
+  background:linear-gradient(180deg,rgba(34,25,17,.88),rgba(18,12,8,.86));
+  backdrop-filter:blur(16px) saturate(1.25);
+  box-shadow:0 22px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(247,238,222,.14);
+  padding:.5rem clamp(.8rem,2.5vw,1.6rem);gap:1rem}
+.topbar::after{content:"";position:absolute;inset-inline:8%;bottom:-1px;height:3px;border-radius:99px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--ember-2),var(--ember),transparent);
+  filter:drop-shadow(0 0 7px rgba(249,115,22,.9));pointer-events:none}
+.topbar.shrunk{padding-block:.32rem;background:linear-gradient(180deg,rgba(26,19,13,.96),rgba(14,9,6,.95));
+  box-shadow:0 16px 42px rgba(0,0,0,.6),inset 0 1px 0 rgba(247,238,222,.1)}
+.brand{border-radius:18px;padding:.3rem .8rem}
+.brand img{width:108px}
+.topbar.shrunk .brand img{width:92px}
+.main-nav{gap:1.9rem;font-family:var(--font-display);font-size:1.08rem}
+.main-nav a{color:#f0e2cb;padding:.45rem .1rem}
+.main-nav a::after{background:linear-gradient(90deg,var(--gold),var(--ember));height:3.5px;
+  box-shadow:0 0 9px rgba(249,115,22,.85)}
+.order-btn,.call-btn{min-height:48px;display:inline-flex;align-items:center;gap:.45rem}
+@media(max-width:960px){
+  .topbar{inset-block-start:.55rem;inset-inline:.55rem;border-radius:20px;padding:.42rem .6rem;gap:.5rem}
+  .brand{padding:.26rem .55rem;border-radius:15px}
+  .brand img{width:84px}
+  .topbar.shrunk .brand img{width:76px}
+  .topbar-actions{margin-inline-start:auto;gap:.45rem}
+  .order-btn{padding:.45rem .75rem;font-size:.92rem}
+  .call-btn{display:inline-flex;padding:.45rem .85rem;font-size:.92rem}
+  .hero{padding-top:5.9rem}
+}
+.dev-credit{margin:1.9rem auto .4rem;display:inline-flex;align-items:center;gap:.55rem;flex-wrap:wrap;
+  justify-content:center;border:1px solid rgba(245,181,63,.4);border-radius:999px;
+  padding:.55rem 1.25rem;background:rgba(249,115,22,.08);color:#e8d9bd;font-weight:700}
+.dev-credit::before{content:"🔥";font-size:.95rem}
+.dev-credit a{font-family:Changa,sans-serif;font-weight:800;letter-spacing:.02em;direction:ltr;
+  background:linear-gradient(100deg,#ffb03a 15%,#ff5a1f 42%,#ffd98a 58%,#e63b12 85%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:fireText 5.5s ease-in-out infinite alternate}
+.dev-credit a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){.dev-credit{max-width:92vw;font-size:.92rem;margin-bottom:4.6rem}}
+@media(prefers-reduced-motion:reduce){.dev-credit a{animation:none}}
+@media(max-width:640px){
+  .call-btn{white-space:nowrap;font-size:.88rem;padding:.45rem .7rem}
+  .order-btn{white-space:nowrap}
+  .brand img{width:78px}
+  .dev-credit{flex-wrap:nowrap;font-size:.84rem;padding:.5rem .9rem;gap:.4rem}
+  .dev-credit a{font-size:.9rem;white-space:nowrap}
+}

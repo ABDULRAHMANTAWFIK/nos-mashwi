@@ -310,3 +310,6 @@ motion:
 - Cart lines show unit × qty = line total; drawer footer has a dark total bar; copied order includes line totals and grand total.
 - Official menu photos live in a collapsible reference block under the menu grid, never replacing the text menu.
 - Hero arch: logo card raised (bottom 1.9rem desktop / 1.35rem mobile) and narrowed (inset-inline 16%/14%); red badge moved to a safe top corner (84px desktop / 66px mobile), never covering the 1/2. Motion simplified to the slow photo zoom only — arch float, pointer tilt, scroll parallax, badge rock/translate removed.
+- Header v8: floating charcoal-glass sign, rounded 24px, glowing ember underline, shrinks/darkens on scroll; mobile keeps logo + طلبي + اطلب دلوقتي in one row (48px targets), nav links only المنيو/البوكسات/زورنا.
+- Sections now: hero, menu, boxes, visit. Story and gallery sections removed at owner request.
+- Footer developer credit badge with animated fire-gradient name linking to the developer WhatsApp; static under reduced-motion.
