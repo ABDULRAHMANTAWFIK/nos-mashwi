@@ -104,8 +104,8 @@ function renderOrder() {
       لسه ما اخترتش حاجة.<br>روح للمنيو وضيف اللي نفسك فيه.</div>`;
     return;
   }
-  body.innerHTML = [...order.entries()].map(([key, i]) => `
-    <div class="order-line">
+  body.innerHTML = [...order.entries()].map(([key, i], n) => `
+    <div class="order-line" style="animation-delay:${n * 70}ms">
       <div class="name">${i.name}${i.detail ? `<small>${i.detail}</small>` : ""}</div>
       <div class="qty">
         <button type="button" data-dec="${key}" aria-label="تقليل ${i.name}">−</button>
@@ -114,12 +114,38 @@ function renderOrder() {
       </div>
     </div>`).join("");
 }
-function addToOrder(name, detail = "") {
+function flyToCart(sourceEl) {
+  if (reduced || !sourceEl) return;
+  const target = innerWidth <= 960 && mobileBar.classList.contains("show")
+    ? $("#openOrderMobile") : $("#openOrder");
+  const a = sourceEl.getBoundingClientRect(), b = target.getBoundingClientRect();
+  const dot = document.createElement("span");
+  dot.className = "fly-ember";
+  dot.setAttribute("aria-hidden", "true");
+  document.body.appendChild(dot);
+  const x0 = a.left + a.width / 2 - 11, y0 = a.top + a.height / 2 - 11;
+  const x1 = b.left + b.width / 2 - 11, y1 = b.top + b.height / 2 - 11;
+  const arc = Math.min(190, Math.abs(x1 - x0) * .42 + 70);
+  const anim = dot.animate([
+    { transform: `translate(${x0}px,${y0}px) scale(.7)`, opacity: 1 },
+    { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - arc}px) scale(1.25)`, opacity: 1, offset: .55 },
+    { transform: `translate(${x1}px,${y1}px) scale(.35)`, opacity: .9 },
+  ], { duration: 780, easing: "cubic-bezier(.22,1,.36,1)" });
+  anim.onfinish = () => {
+    dot.remove();
+    orderCountEls.forEach((el) => { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); });
+  };
+}
+function addToOrder(name, detail = "", sourceEl = null) {
   const key = name + "|" + detail;
   const cur = order.get(key) || { name, detail, qty: 0 };
   cur.qty += 1;
   order.set(key, cur);
   renderOrder();
+  if (sourceEl) {
+    sourceEl.classList.remove("added"); void sourceEl.offsetWidth; sourceEl.classList.add("added");
+    flyToCart(sourceEl);
+  }
   toast(`اتضاف «${name}${detail ? " — " + detail : ""}» لطلبك 🔥`);
 }
 $("#drawerBody").addEventListener("click", (e) => {
@@ -148,7 +174,13 @@ const drawer = $("#orderDrawer"), backdrop = $("#drawerBackdrop");
 function setDrawer(open) {
   drawer.classList.toggle("open", open);
   drawer.setAttribute("aria-hidden", String(!open));
-  backdrop.hidden = !open;
+  if (open) {
+    backdrop.hidden = false;
+    requestAnimationFrame(() => backdrop.classList.add("show"));
+  } else {
+    backdrop.classList.remove("show");
+    setTimeout(() => { if (!drawer.classList.contains("open")) backdrop.hidden = true; }, reduced ? 0 : 460);
+  }
   document.body.style.overflow = open ? "hidden" : "";
 }
 $("#openOrder").addEventListener("click", () => setDrawer(true));
@@ -235,6 +267,7 @@ grid.addEventListener("click", (e) => {
   const chip = e.target.closest(".size-chip");
   if (chip) {
     $$(".size-chip", chip.parentElement).forEach((c) => c.classList.remove("sel"));
+    void chip.offsetWidth;
     chip.classList.add("sel");
     return;
   }
@@ -242,7 +275,7 @@ grid.addEventListener("click", (e) => {
   if (add) {
     const card = add.closest(".dish");
     const size = $(".size-chip.sel", card)?.dataset.size || "";
-    addToOrder(add.dataset.add, size);
+    addToOrder(add.dataset.add, size, add);
   }
 });
 
@@ -252,18 +285,33 @@ $("#menuSearch").addEventListener("input", (e) => {
   searchTimer = setTimeout(() => renderMenu(activeTab, e.target.value), 160);
 });
 
-/* card tilt (fine pointers only) */
-function attachTilt() {
-  if (reduced || !matchMedia("(pointer:fine)").matches) return;
-  $$(".dish", grid).forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5;
-      const y = (e.clientY - r.top) / r.height - .5;
-      card.style.transform = `perspective(700px) rotateY(${x * -7}deg) rotateX(${y * 7}deg) translateY(-5px)`;
-    });
-    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+/* 3D tilt (fine pointers only) — smoothed with rAF lerp */
+const finePointer = matchMedia("(pointer:fine)").matches;
+function tiltify(card, strength = 7, lift = -6) {
+  if (reduced || !finePointer || card.dataset.tiltBound) return;
+  card.dataset.tiltBound = "1";
+  let raf = 0, tx = 0, ty = 0, cx = 0, cy = 0, hovering = false;
+  const step = () => {
+    cx += (tx - cx) * .16; cy += (ty - cy) * .16;
+    card.style.transform =
+      `perspective(760px) rotateY(${cx * -strength}deg) rotateX(${cy * strength}deg) translateY(${hovering ? lift : 0}px) scale(${hovering ? 1.015 : 1})`;
+    if (Math.abs(tx - cx) > .001 || Math.abs(ty - cy) > .001) raf = requestAnimationFrame(step);
+    else if (!hovering) card.style.transform = "";
+  };
+  card.addEventListener("pointermove", (e) => {
+    const r = card.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width - .5;
+    ty = (e.clientY - r.top) / r.height - .5;
+    hovering = true;
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(step);
   });
+  card.addEventListener("pointerleave", () => {
+    hovering = false; tx = 0; ty = 0;
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(step);
+  });
+}
+function attachTilt() {
+  $$(".dish", grid).forEach((c) => tiltify(c, 7, -6));
 }
 
 /* ---------- boxes row ---------- */
@@ -279,7 +327,7 @@ $("#boxesRow").innerHTML = MENU.boxes.items.map(([name, desc, tag], i) => `
   </article>`).join("");
 $("#boxesRow").addEventListener("click", (e) => {
   const b = e.target.closest("[data-box]");
-  if (b) addToOrder(b.dataset.box);
+  if (b) addToOrder(b.dataset.box, "", b);
 });
 
 /* ---------- marquee duplicate for seamless loop ---------- */
@@ -332,13 +380,130 @@ addEventListener("scroll", () => {
   if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
 }, { passive: true });
 
-/* hero mouse parallax */
-if (!reduced && matchMedia("(pointer:fine)").matches) {
-  $("#hero").addEventListener("pointermove", (e) => {
-    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    $(".hero-ghost").style.translate = `${x * -34}px ${y * -22}px`;
-    $(".hero-badge").style.translate = `${x * 16}px ${y * 12}px`;
+/* hero layered parallax + fire glow following pointer/touch */
+if (!reduced) {
+  const hero = $("#hero"), fire = $("#cursorFire"), bg = $(".hero-bg"),
+    ghost = $(".hero-ghost"), badge = $(".hero-badge"), archWrap = $(".hero-arch-wrap"),
+    copy = $(".hero-copy");
+  let px = .5, py = .5, cx = .5, cy = .5, heroRaf = 0, heroActive = false;
+  const heroStep = () => {
+    cx += (px - cx) * .12; cy += (py - cy) * .12;
+    const x = cx - .5, y = cy - .5, r = hero.getBoundingClientRect();
+    fire.style.transform = `translate(${cx * r.width - fire.offsetWidth / 2}px,${cy * r.height - fire.offsetHeight / 2}px)`;
+    bg.style.transform = `scale(1.045) translate(${x * -16}px,${y * -10}px)`;
+    ghost.style.translate = `${x * -38}px ${y * -24}px`;
+    if (badge) badge.style.translate = `${x * 18}px ${y * 13}px`;
+    copy.style.translate = `${x * 7}px ${y * 5}px`;
+    if (finePointer && archWrap.classList.contains("tilt-ready"))
+      archWrap.style.transform =
+        `perspective(900px) rotateY(${x * -7}deg) rotateX(${y * 5}deg) translate(${x * 10}px,${y * 7}px)`;
+    if (heroActive || Math.abs(px - cx) > .0008 || Math.abs(py - cy) > .0008)
+      heroRaf = requestAnimationFrame(heroStep);
+  };
+  hero.addEventListener("pointermove", (e) => {
+    const r = hero.getBoundingClientRect();
+    px = (e.clientX - r.left) / r.width;
+    py = (e.clientY - r.top) / r.height;
+    heroActive = true;
+    hero.classList.add("fire-awake");
+    cancelAnimationFrame(heroRaf); heroRaf = requestAnimationFrame(heroStep);
+  }, { passive: true });
+  hero.addEventListener("pointerleave", () => {
+    heroActive = false; px = .5; py = .72;
+    hero.classList.remove("fire-awake");
+    cancelAnimationFrame(heroRaf); heroRaf = requestAnimationFrame(heroStep);
   });
+  setTimeout(() => archWrap.classList.add("tilt-ready"), 1500);
+}
+
+/* magnetic primary buttons (desktop only) */
+if (!reduced && finePointer) {
+  $$(".btn-ember,.call-btn").forEach((btn) => {
+    btn.addEventListener("pointermove", (e) => {
+      const r = btn.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      btn.style.transform = `translate(${x * 12}px,${y * 9 - 3}px) scale(1.03)`;
+    });
+    btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+  });
+  $$(".story-card").forEach((c) => tiltify(c, 5, -10));
+  $$(".box-card").forEach((c) => tiltify(c, 6, -10));
+  $$(".g-card").forEach((c) => tiltify(c, 6, -8));
+}
+
+/* drag rows with inertia (mouse); touch keeps native scroll + snap */
+function dragRow(row) {
+  if (!row || reduced) return;
+  let down = false, startX = 0, startScroll = 0, lastX = 0, lastT = 0, velocity = 0, momentum = 0, moved = false;
+  row.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse") return;
+    down = true; moved = false;
+    startX = lastX = e.clientX; startScroll = row.scrollLeft;
+    lastT = performance.now(); velocity = 0;
+    cancelAnimationFrame(momentum);
+  });
+  addEventListener("pointermove", (e) => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 5 && !moved) { moved = true; row.classList.add("dragging"); }
+    if (!moved) return;
+    row.scrollLeft = startScroll - dx; /* grab-follow; RTL next = drag right */
+    const now = performance.now();
+    velocity = (e.clientX - lastX) / Math.max(now - lastT, 1);
+    lastX = e.clientX; lastT = now;
+  }, { passive: true });
+  addEventListener("pointerup", () => {
+    if (!down) return;
+    down = false;
+    row.classList.remove("dragging");
+    if (!moved) return;
+    let v = -velocity * 16;
+    const glide = () => {
+      v *= .94;
+      row.scrollLeft += v;
+      if (Math.abs(v) > .4) momentum = requestAnimationFrame(glide);
+    };
+    momentum = requestAnimationFrame(glide);
+  });
+  row.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+}
+dragRow($("#galleryRow"));
+dragRow($("#boxesRow"));
+
+/* gallery cards swell near centre + gentle image parallax on scroll */
+if (!reduced) {
+  const galleryRow = $("#galleryRow"), gCards = $$(".g-card", galleryRow);
+  let gTick = false;
+  const galleryScale = () => {
+    const mid = galleryRow.getBoundingClientRect().left + galleryRow.clientWidth / 2;
+    gCards.forEach((card) => {
+      const r = card.getBoundingClientRect();
+      const d = Math.min(Math.abs(r.left + r.width / 2 - mid) / (galleryRow.clientWidth / 2), 1);
+      card.style.setProperty("--g-scale", (1.07 - d * .1).toFixed(3));
+    });
+    gTick = false;
+  };
+  galleryRow.addEventListener("scroll", () => {
+    if (!gTick) { gTick = true; requestAnimationFrame(galleryScale); }
+  }, { passive: true });
+  requestAnimationFrame(galleryScale);
+
+  const parallaxImgs = $$(".story-photo img,.g-card img,.box-photo");
+  let pTick = false;
+  const imgParallax = () => {
+    parallaxImgs.forEach((img) => {
+      const r = img.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const offset = ((r.top + r.height / 2) / innerHeight - .5) * -18;
+      img.style.translate = `0 ${offset.toFixed(1)}px`;
+    });
+    pTick = false;
+  };
+  addEventListener("scroll", () => {
+    if (!pTick) { pTick = true; requestAnimationFrame(imgParallax); }
+  }, { passive: true });
+  requestAnimationFrame(imgParallax);
 }
 
 /* ---------- sparks canvas ---------- */
@@ -346,49 +511,73 @@ if (!reduced && matchMedia("(pointer:fine)").matches) {
   const canvas = $("#sparks");
   if (reduced || !canvas) return;
   const ctx = canvas.getContext("2d");
-  let W, H, parts = [], raf;
+  let W, H, parts = [], raf, running = false, t = 0;
+  const maxParts = () => (innerWidth <= 640 ? 34 : innerWidth <= 1024 ? 48 : 66);
   function resize() {
-    W = canvas.width = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    W = canvas.offsetWidth; H = canvas.offsetHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  function spawn() {
+  function spawn(anywhere = false) {
+    const big = Math.random() < .12;
     return {
-      x: Math.random() * W, y: H + 10,
-      r: Math.random() * 2.6 + .8,
-      vy: -(Math.random() * 1.1 + .45),
-      vx: (Math.random() - .5) * .5,
-      life: 0, max: 260 + Math.random() * 220,
-      hue: 18 + Math.random() * 26,
+      x: Math.random() * W,
+      y: anywhere ? Math.random() * H : H + 10,
+      r: big ? Math.random() * 2.2 + 2.6 : Math.random() * 2.2 + .7,
+      vy: -(Math.random() * 1.25 + .45) * (big ? .75 : 1),
+      vx: (Math.random() - .5) * .55,
+      life: anywhere ? Math.random() * 180 : 0,
+      max: 280 + Math.random() * 240,
+      hue: 16 + Math.random() * 30,
+      phase: Math.random() * Math.PI * 2,
     };
   }
   function frame() {
+    if (!running) return;
+    t++;
     ctx.clearRect(0, 0, W, H);
-    if (parts.length < 46 && Math.random() < .5) parts.push(spawn());
-    parts = parts.filter((p) => p.life < p.max && p.y > -12);
+    const cap = maxParts();
+    if (parts.length < cap && Math.random() < .72) parts.push(spawn());
+    parts = parts.filter((p) => p.life < p.max && p.y > -14);
+    const gust = Math.sin(t / 190) * .32;
     for (const p of parts) {
-      p.life++; p.x += p.vx + Math.sin(p.life / 22) * .35; p.y += p.vy;
+      p.life++;
+      p.x += p.vx + gust + Math.sin(p.life / 20 + p.phase) * .42;
+      p.y += p.vy * (1 + Math.sin(p.life / 34 + p.phase) * .18);
       const fade = Math.sin((p.life / p.max) * Math.PI);
+      const flicker = .72 + Math.sin(p.life / 5 + p.phase) * .28;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `hsla(${p.hue},95%,55%,${fade * .75})`;
-      ctx.shadowColor = "rgba(249,115,22,.8)";
-      ctx.shadowBlur = 8;
+      ctx.arc(p.x, p.y, p.r * flicker, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${p.hue},96%,${52 + flicker * 12}%,${fade * .82})`;
+      ctx.shadowColor = "rgba(249,115,22,.85)";
+      ctx.shadowBlur = p.r > 2.6 ? 13 : 7;
       ctx.fill();
     }
     raf = requestAnimationFrame(frame);
   }
   resize();
+  parts = Array.from({ length: Math.round(maxParts() * .65) }, () => spawn(true));
   addEventListener("resize", resize);
   new IntersectionObserver(([en]) => {
-    if (en.isIntersecting) { cancelAnimationFrame(raf); frame(); }
-    else cancelAnimationFrame(raf);
+    running = en.isIntersecting && !document.hidden;
+    cancelAnimationFrame(raf);
+    if (running) frame();
   }).observe(canvas);
+  document.addEventListener("visibilitychange", () => {
+    running = !document.hidden && canvas.getBoundingClientRect().bottom > 0;
+    cancelAnimationFrame(raf);
+    if (running) frame();
+  });
 })();
 
 /* ---------- init ---------- */
 $("#year").textContent = new Date().getFullYear();
 renderMenu(tabKeys[0]);
 renderOrder();
-requestAnimationFrame(() => { movePill($(".tab-btn.active")); onScroll(); });
+requestAnimationFrame(() => {
+  document.body.classList.add("loaded");
+  movePill($(".tab-btn.active")); onScroll();
+});
 addEventListener("resize", () => movePill($(".tab-btn.active")));
 addEventListener("load", () => movePill($(".tab-btn.active")));
