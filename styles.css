@@ -1400,3 +1400,16 @@ html{scroll-padding-top:16px}
 @media(prefers-reduced-motion:reduce){
   .visit-map .pin-rings circle{animation:none!important;opacity:0}
 }
+
+/* ===== v17: cart bar hidden until first item is added (owner request) =====
+   Empty cart = no bar at all. First add slides it up (fly-to-cart targets
+   its final resting spot); emptying the cart slides it back down. */
+.cart-bar{transform:translateY(115%);visibility:hidden;pointer-events:none;
+  transition:transform .45s var(--ease),visibility 0s linear .45s}
+.cart-bar.has-items{transform:translateY(0);visibility:visible;pointer-events:auto;
+  transition:transform .45s var(--ease),visibility 0s}
+.footer{padding-bottom:3.4rem;transition:padding-bottom .45s var(--ease)}
+body.cart-visible .footer{padding-bottom:7.2rem}
+@media(prefers-reduced-motion:reduce){
+  .cart-bar,.footer{transition:none}
+}
