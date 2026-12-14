@@ -313,3 +313,4 @@ motion:
 - Header v8: floating charcoal-glass sign, rounded 24px, glowing ember underline, shrinks/darkens on scroll; mobile keeps logo + طلبي + اطلب دلوقتي in one row (48px targets), nav links only المنيو/البوكسات/زورنا.
 - Sections now: hero, menu, boxes, visit. Story and gallery sections removed at owner request.
 - Footer developer credit badge with animated fire-gradient name linking to the developer WhatsApp; static under reduced-motion.
+- Perf v10/v11: all effects retained and re-enabled on mobile (badge rock, arch zoom/float, ghost float, hero ken-burns, glow breathe, smoke drift, ember bed, touch tilt on arch); lag fixed via font subsetting, responsive hero images, WebP logo, canvas sprite particles, no animated blur/mix-blend, cached hero rect. Cache-bust `?v=perf11`.
