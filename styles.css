@@ -821,3 +821,48 @@ body.intro-done .hero-arch-wrap{transition-delay:.35s}
   body:not(.intro-done) .hero .reveal,body:not(.intro-done) .hero-arch-wrap{
     opacity:1!important;animation:none!important}
 }
+
+/* v5: official menu prices + cart total + official menu photos */
+.dish-price,.box-price,.order-total,.size-chip small{font-family:Changa,sans-serif}
+.dish-price{font-size:1.05rem;font-weight:700;color:var(--gold);white-space:nowrap}
+.dish-price b{font-size:1.55rem;font-weight:800;color:#ffb02e;line-height:1;display:inline-block}
+.dish-price b.price-pop{animation:chipPop .45s var(--spring)}
+.size-chip{display:grid;gap:0;line-height:1.25;padding:.4rem 0 .45rem}
+.size-chip small{font-size:.78rem;font-weight:800;opacity:.85}
+.box-price{align-self:flex-start;background:rgba(14,8,5,.78);border:1px solid rgba(245,181,63,.55);
+  color:#ffb02e;font-weight:800;font-size:1.15rem;padding:.18rem .8rem;border-radius:999px;
+  position:relative;z-index:2;backdrop-filter:blur(4px)}
+.order-line .line-price{color:#8a6a3f}
+.order-line .line-price b{color:#b3400a}
+.order-total{display:flex;align-items:center;justify-content:space-between;
+  background:#241c15;color:#f7eede;border-radius:16px;padding:.8rem 1.1rem;font-weight:800}
+.order-total strong{font-size:1.5rem;color:#ffb02e}
+.official-menu{margin-top:2.2rem;position:relative;border:1px solid rgba(249,115,22,.35);
+  border-radius:22px;background:rgba(20,13,8,.55);padding:1rem 1.2rem}
+.official-menu summary{cursor:pointer;font-family:Changa,sans-serif;font-weight:800;
+  font-size:1.15rem;color:#ffb02e;list-style:none}
+.official-menu summary::-webkit-details-marker{display:none}
+.official-menu summary::after{content:" ▾"}
+.official-menu[open] summary::after{content:" ▴"}
+.official-menu-imgs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.official-menu figure{margin:0}
+.official-menu img{width:100%;height:auto;border-radius:16px;display:block}
+.official-menu figcaption{color:#cdbca4;font-weight:700;text-align:center;margin-top:.5rem}
+@media(max-width:640px){.official-menu-imgs{grid-template-columns:1fr}}
+
+/* v6 fix: hero arch logo card + badge placement, one calm motion only.
+   Cause of the old mess: logo card sat at bottom:1rem spanning 76% width,
+   badge hung off the inline-start edge over the 1/2, and five transforms
+   (arch float, reveal, scroll parallax, pointer tilt, badge rock+translate)
+   fought each other. Now: card raised+narrower, badge in a safe top corner,
+   only the slow photo zoom moves. */
+.hero-arch{animation:none}
+.arch-logo{bottom:1.9rem;inset-inline:16%;padding:.55rem .9rem .35rem;animation:none;
+  box-shadow:0 16px 34px rgba(0,0,0,.5),0 0 26px rgba(249,115,22,.35)}
+.hero-badge{top:2.6rem;bottom:auto;inset-inline-start:auto;inset-inline-end:1rem;
+  width:84px;height:84px;font-size:.8rem;animation:none}
+.hero-badge::after{display:none}
+@media(max-width:960px){
+  .hero-badge{display:grid;width:66px;height:66px;font-size:.66rem;top:1.55rem;inset-inline-end:.55rem}
+  .arch-logo{bottom:1.35rem;inset-inline:14%}
+}

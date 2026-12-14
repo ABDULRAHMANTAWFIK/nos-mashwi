@@ -3,72 +3,78 @@ const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---------- menu data (from the published menu post, 10 Dec 2026; no unconfirmed prices) ---------- */
+/* ---------- menu data: official menu images sent by the owner, 14 Dec 2026 ----------
+   Every item and price below is transcribed from the two official menu photos
+   (assets/menu-official-1.webp / menu-official-2.webp). Nothing else is sold. */
 const MENU = {
   sandwiches: {
     label: "ساندوتشات", icon: "🥙",
     items: [
-      ["ساندوتش كفتة", "كفتة مشوية على الفحم في عيش طازة مع سلطاتنا.", "الأكثر طلباً"],
-      ["ساندوتش استيك", "شرايح استيك مشوية بتتبيلة نص مشوي.", ""],
-      ["ساندوتش شيش", "قطع شيش طرية متبلة ومشوية على مهل.", ""],
-      ["حواوشي", "حواوشي بلدي مقرمش من بره وطري من جوه.", ""],
-      ["حواوشي موتزاريلا", "نفس الحواوشي بس بقلب موتزاريلا سايحة.", "جديد"],
-      ["ساندوتش طرب", "طرب مشوي على الفحم لعشاق الطعم الأصيل.", ""],
-      ["ساندوتش كبدة", "كبدة مشوية بتتبيلة خاصة.", ""],
-      ["ساندوتش كفتة فراخ", "كفتة فراخ خفيفة ومشوية على الفحم.", ""],
-      ["دونر استيك", "دونر استيك مع خيار مخلل وصوص.", ""],
-      ["ساندوتش 1/2 مشوي", "ساندوتش البيت: فراخ وكابوتشا وصوص شيتوس.", "توقيعنا"],
-      ["ساندوتش فروج", "قطع دجاج مع خيار مخلل وتومية.", ""],
+      ["ساندوتش كفتة", "من قسم الساندوتشات في المنيو الرسمي.", 60],
+      ["ساندوتش شيش", "من قسم الساندوتشات في المنيو الرسمي.", 50],
+      ["ساندوتش طرب", "من قسم الساندوتشات في المنيو الرسمي.", 75],
+      ["ساندوتش كبدة", "من قسم الساندوتشات في المنيو الرسمي.", 50],
+      ["ساندوتش استيك", "من قسم الساندوتشات في المنيو الرسمي.", 90],
+      ["حواوشي", "من قسم الساندوتشات في المنيو الرسمي.", 70],
+      ["حواوشي موتزاريلا", "من قسم الساندوتشات في المنيو الرسمي.", 80],
+      ["ساندوتش كفتة فراخ", "من قسم الساندوتشات في المنيو الرسمي.", 45],
+      ["ساندوتش استيك دونر", "دونر + استيك + خيار مخلل.", 150],
+      ["ساندوتش 1/2 مشوي", "فراخ + كابوتشا + صوص شيتوس.", 130],
+      ["ساندوتش فروج", "قطع دجاج + خيار مخلل + تومية.", 100],
     ],
   },
   weight: {
     label: "مشويات بالوزن", icon: "⚖️", sizes: ["كيلو", "نص كيلو", "ربع كيلو"],
     items: [
-      ["طرب", "طرب بلدي مشوي على الفحم، يتباع بالوزن.", ""],
-      ["كفتة", "كفتة مشوية على الفحم، بالوزن اللي يناسب عزومتك.", ""],
-      ["فراخ", "فراخ مشوية متبلة على الفحم.", ""],
-      ["استيك فلتو", "استيك فلتو مشوي، قطعية فاخرة لعشاق اللحمة.", "فاخر"],
+      ["كفتة", "كفتة بالوزن من المنيو الرسمي.", {"كيلو": 700, "نص كيلو": 350, "ربع كيلو": 175}],
+      ["طرب", "طرب بالوزن من المنيو الرسمي.", {"كيلو": 800, "نص كيلو": 400, "ربع كيلو": 200}],
+      ["استيك فلتو", "استيك فلتو بالوزن من المنيو الرسمي.", {"كيلو": 850, "نص كيلو": 425, "ربع كيلو": 210}],
+      ["فراخ", "فراخ بالوزن من المنيو الرسمي.", {"كيلو": 360, "نص كيلو": 180, "ربع كيلو": 90}],
     ],
   },
   meals: {
     label: "وجبات", icon: "🍗",
     items: [
-      ["وجبة ربع فرخة", "ربع فرخة مشوية مع سلطات.", ""],
-      ["وجبة ربع فراخ وكفتة", "ربع فراخ وسيخ كفتة مع أرز وسلطات.", ""],
-      ["وجبة نص فراخ", "نص فراخ مشوية مع أرز وسلطات.", ""],
-      ["وجبة نص فراخ وكفتة", "نص فراخ وسيخ كفتة مع سلطات.", "للأكيلة"],
-      ["وجبة فراخ وكبدة", "فراخ مشوية مع شريحة كبدة وسلطات.", ""],
-      ["وجبة كفتة وفراخ", "تشكيلة سيخ كفتة وفراخ مشوية مع سلطات.", ""],
+      ["وجبة 3 قطع فراخ شيش وكفتة فراخ وكبدة", "3 قطع فراخ شيش + سيخ كفتة فراخ + شريحة كبدة.", 180],
+      ["وجبة ربع فرخة وأرز وسلطات", "ربع فرخة + أرز + سلطات.", 120],
+      ["وجبة ربع فراخ وسيخ كفتة", "ربع فراخ + 1 سيخ كفتة + سلطات + أرز.", 150],
+      ["وجبة نص فراخ وأرز وسلطات ورايب", "نص فراخ + أرز + سلطات + رايب.", 200],
+      ["وجبة نص فراخ وسيخ كفتة وويسكي", "نص فراخ + سيخ كفتة + أرز + سلطات + ويسكي.", 250],
+      ["وجبة ربع فراخ وسيخ كفتة وكفتة فراخ وويسكي", "ربع فراخ + سيخ كفتة + سيخ كفتة فراخ + ويسكي.", 200],
     ],
   },
   boxes: {
     label: "بوكسات", icon: "🎁",
     items: [
-      ["بوكس الأكيل", "للي جاي جعان بجد: تشكيلة مشويات تقيلة.", "الأقوى"],
-      ["بوكس 1/2 مشوي", "بوكس البيت بتوقيع نص مشوي.", "توقيعنا"],
-      ["بوكس الشلة", "حواوشي وكبدة وطرب — معمول لقعدة الصحاب.", "للشلة"],
-      ["بوكس التوفير", "كفتة وشيش وحواوشي بقيمة حلوة.", "وفّر"],
-      ["بوكس المزاج", "تشكيلة على مزاجك من مشوياتنا.", ""],
+      ["بوكس الأكيل", "1 كفتة + 1 شيش + 1 طرب + 1 حواوشي + سلطات + 1 ويسكي.", 250],
+      ["بوكس 1/2 مشوي", "1 كفتة + 1 شيش + 1 كفتة فراخ + حواوشي.", 200],
+      ["بوكس الشلة", "2 كفتة + 2 شيش + 2 كفتة فراخ + 2 حواوشي + 1 كبدة + 1 طرب.", 550],
+      ["بوكس التوفير", "1 كفتة + 1 شيش + 1 كبدة.", 150],
+      ["بوكس المزاج", "1 استيك + 1 طرب + 1 حواوشي + 1 شيش + 1 كبدة.", 320],
     ],
   },
   drinks: {
     label: "مشروبات", icon: "🥤",
     items: [
-      ["بيبسي", "ساقع يطفّي نار الشطة.", ""],
-      ["صن شاين", "عصير صن شاين منعش.", ""],
-      ["مياه", "مياه معدنية.", ""],
-      ["شاي على الفحم", "خاتمة القعدة: شاي متعمر على الفحم.", "مزاج"],
+      ["بيبسي", "من قسم المشروبات في المنيو الرسمي.", 30],
+      ["شاي على الفحم", "من قسم المشروبات في المنيو الرسمي.", 15],
+      ["ويسكي", "من قسم المشروبات في المنيو الرسمي.", 10],
+      ["صن شاين", "من قسم المشروبات في المنيو الرسمي.", 50],
+      ["مياه", "من قسم المشروبات في المنيو الرسمي.", 10],
     ],
   },
 };
+const priceOf = (price, size = "") =>
+  (price && typeof price === "object") ? price[size] : price;
+const fmtPrice = (n) => `${n} جنيه`;
 
 /* real licensed grill photography (see PROVENANCE.md) */
 const PHOTOS = {
-  sandwiches: ["kofta-skewers", "steak-fire", "chicken-skewers", "shawarma-wrap", "lamb-chops-board", "chicken-flatbread"],
-  weight: ["kofta-skewers", "steak-fire", "chicken-skewers", "lamb-chops-board"],
-  meals: ["grilled-chicken", "chicken-skewers", "mixed-platter", "chicken-flatbread", "lamb-chops-plate", "kofta-skewers"],
-  boxes: ["mixed-platter", "lamb-chops-plate", "lamb-chops-board", "chicken-flatbread", "kofta-skewers"],
-  drinks: ["embers", "steak-flames-smoke"],
+  sandwiches: ["kofta-skewers", "steak-fire", "chicken-skewers", "shawarma-wrap", "steak-flames-smoke", "chicken-flatbread"],
+  weight: ["kofta-skewers", "steak-fire", "steak-flames-smoke", "grilled-chicken"],
+  meals: ["grilled-chicken", "chicken-skewers", "mixed-platter", "chicken-flatbread", "steak-fire", "kofta-skewers"],
+  boxes: ["mixed-platter", "steak-fire", "chicken-skewers", "chicken-flatbread", "kofta-skewers"],
+  drinks: ["embers", "steak-flames-smoke", "hero-grill-embers", "kofta-skewers", "chicken-skewers"],
 };
 const PHOTO_ALT = {
   "shawarma-wrap": "ساندوتش مشويات حقيقي ملفوف",
@@ -76,21 +82,23 @@ const PHOTO_ALT = {
   "kofta-skewers": "أسياخ كفتة حقيقية على الفحم",
   "steak-fire": "استيك حقيقي يتشوي وسط اللهب",
   "chicken-skewers": "أسياخ فراخ حقيقية على شواية فحم",
-  "lamb-chops-board": "ريش مشوية حقيقية مع خضار",
   "mixed-platter": "صينية مشاوي مشكلة حقيقية",
-  "lamb-chops-plate": "طبق مشويات حقيقي",
   "grilled-chicken": "فراخ حقيقية تتشوي على الشواية",
   "embers": "جمر فحم حقيقي متوهج",
+  "hero-grill-embers": "مشويات حقيقية فوق جمر متوهج",
   "steak-flames-smoke": "مشويات حقيقية فوق نار ودخان",
 };
 const photoFor = (catKey, i) => PHOTOS[catKey][i % PHOTOS[catKey].length];
 
 /* ---------- order state ---------- */
-const order = new Map(); // key -> {name, detail, qty}
+const order = new Map(); // key -> {name, detail, qty, price}
 const orderCountEls = [$("#orderCount"), $("#orderCountMobile")];
 
 function orderTotalQty() {
   return [...order.values()].reduce((a, i) => a + i.qty, 0);
+}
+function orderTotalPrice() {
+  return [...order.values()].reduce((a, i) => a + i.qty * i.price, 0);
 }
 function renderOrder() {
   const n = orderTotalQty();
@@ -99,6 +107,7 @@ function renderOrder() {
     el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
   });
   const body = $("#drawerBody");
+  $("#orderTotal").textContent = fmtPrice(orderTotalPrice());
   if (!order.size) {
     body.innerHTML = `<div class="drawer-empty"><span class="big">🔥</span>
       لسه ما اخترتش حاجة.<br>روح للمنيو وضيف اللي نفسك فيه.</div>`;
@@ -106,7 +115,7 @@ function renderOrder() {
   }
   body.innerHTML = [...order.entries()].map(([key, i], n) => `
     <div class="order-line" style="animation-delay:${n * 70}ms">
-      <div class="name">${i.name}${i.detail ? `<small>${i.detail}</small>` : ""}</div>
+      <div class="name">${i.name}${i.detail ? `<small>${i.detail}</small>` : ""}<small class="line-price">${fmtPrice(i.price)} × ${i.qty} = <b>${fmtPrice(i.price * i.qty)}</b></small></div>
       <div class="qty">
         <button type="button" data-dec="${key}" aria-label="تقليل ${i.name}">−</button>
         <b>${i.qty}</b>
@@ -136,9 +145,9 @@ function flyToCart(sourceEl) {
     orderCountEls.forEach((el) => { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); });
   };
 }
-function addToOrder(name, detail = "", sourceEl = null) {
+function addToOrder(name, detail = "", sourceEl = null, price = 0) {
   const key = name + "|" + detail;
-  const cur = order.get(key) || { name, detail, qty: 0 };
+  const cur = order.get(key) || { name, detail, qty: 0, price };
   cur.qty += 1;
   order.set(key, cur);
   renderOrder();
@@ -146,7 +155,7 @@ function addToOrder(name, detail = "", sourceEl = null) {
     sourceEl.classList.remove("added"); void sourceEl.offsetWidth; sourceEl.classList.add("added");
     flyToCart(sourceEl);
   }
-  toast(`اتضاف «${name}${detail ? " — " + detail : ""}» لطلبك 🔥`);
+  toast(`اتضاف «${name}${detail ? " — " + detail : ""}» بـ${fmtPrice(price)} لطلبك 🔥`);
 }
 $("#drawerBody").addEventListener("click", (e) => {
   const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
@@ -191,8 +200,9 @@ addEventListener("keydown", (e) => { if (e.key === "Escape") setDrawer(false); }
 
 $("#copyOrder").addEventListener("click", async () => {
   if (!order.size) { toast("قائمة طلبك فاضية لسه"); return; }
-  const lines = [...order.values()].map((i) => `• ${i.name}${i.detail ? " (" + i.detail + ")" : ""} × ${i.qty}`);
-  const text = `طلب من موقع نص مشوي:\n${lines.join("\n")}`;
+  const lines = [...order.values()].map((i) =>
+    `• ${i.name}${i.detail ? " (" + i.detail + ")" : ""} × ${i.qty} — ${fmtPrice(i.price * i.qty)}`);
+  const text = `طلب من موقع نص مشوي:\n${lines.join("\n")}\nالإجمالي: ${fmtPrice(orderTotalPrice())}`;
   try {
     await navigator.clipboard.writeText(text);
     toast("اتنسخ طلبك — الصقه أو اقراه في المكالمة ✅");
@@ -219,20 +229,20 @@ function renderMenu(key, query = "") {
   let entries = [];
   if (q) {
     for (const [ck, cat] of Object.entries(MENU)) {
-      cat.items.forEach(([name, desc, tag], i) => {
+      cat.items.forEach(([name, desc, price], i) => {
         if ((name + " " + desc + " " + cat.label).includes(q))
-          entries.push({ ck, cat, name, desc, tag, i });
+          entries.push({ ck, cat, name, desc, price, i });
       });
     }
   } else {
     const cat = MENU[key];
-    entries = cat.items.map(([name, desc, tag], i) => ({ ck: key, cat, name, desc, tag, i }));
+    entries = cat.items.map(([name, desc, price], i) => ({ ck: key, cat, name, desc, price, i }));
   }
   if (!entries.length) {
     grid.innerHTML = `<p class="menu-empty">ما لقيناش «${q}» في المنيو — جرّب كلمة تانية أو كلمنا على الرقمين.</p>`;
     return;
   }
-  grid.innerHTML = entries.map(({ ck, cat, name, desc, tag, i }, n) => {
+  grid.innerHTML = entries.map(({ ck, cat, name, desc, price, i }, n) => {
     const photo = photoFor(ck, i);
     return `
     <article class="dish" style="animation-delay:${n * 70}ms">
@@ -243,11 +253,11 @@ function renderMenu(key, query = "") {
       <h3>${name}</h3>
       <p>${desc}</p>
       ${cat.sizes ? `<div class="size-row" role="group" aria-label="اختر الوزن">
-        ${cat.sizes.map((s, j) => `<button type="button" class="size-chip${j === 0 ? " sel" : ""}" data-size="${s}">${s}</button>`).join("")}
+        ${cat.sizes.map((s, j) => `<button type="button" class="size-chip${j === 0 ? " sel" : ""}" data-size="${s}" data-price="${priceOf(price, s)}">${s}<small>${priceOf(price, s)} ج</small></button>`).join("")}
       </div>` : ""}
       <div class="dish-foot">
-        ${tag ? `<span class="dish-tag">${tag}</span>` : "<span></span>"}
-        <button type="button" class="add-btn" data-add="${name}">ضيف لطلبي +</button>
+        <span class="dish-price"><b>${priceOf(price, cat.sizes ? cat.sizes[0] : "")}</b> جنيه</span>
+        <button type="button" class="add-btn" data-add="${name}" data-price="${priceOf(price, cat.sizes ? cat.sizes[0] : "")}">ضيف لطلبي +</button>
       </div>
     </article>`;
   }).join("");
@@ -269,13 +279,21 @@ grid.addEventListener("click", (e) => {
     $$(".size-chip", chip.parentElement).forEach((c) => c.classList.remove("sel"));
     void chip.offsetWidth;
     chip.classList.add("sel");
+    const card = chip.closest(".dish");
+    const priceEl = $(".dish-price b", card), addBtn = $("[data-add]", card);
+    if (priceEl) {
+      priceEl.textContent = chip.dataset.price;
+      priceEl.classList.remove("price-pop"); void priceEl.offsetWidth;
+      priceEl.classList.add("price-pop");
+    }
+    if (addBtn) addBtn.dataset.price = chip.dataset.price;
     return;
   }
   const add = e.target.closest("[data-add]");
   if (add) {
     const card = add.closest(".dish");
     const size = $(".size-chip.sel", card)?.dataset.size || "";
-    addToOrder(add.dataset.add, size, add);
+    addToOrder(add.dataset.add, size, add, +add.dataset.price);
   }
 });
 
@@ -315,19 +333,19 @@ function attachTilt() {
 }
 
 /* ---------- boxes row ---------- */
-$("#boxesRow").innerHTML = MENU.boxes.items.map(([name, desc, tag], i) => `
+$("#boxesRow").innerHTML = MENU.boxes.items.map(([name, desc, price], i) => `
   <article class="box-card reveal" style="transition-delay:${i * 90}ms">
     <img class="box-photo" src="assets/photos/${photoFor("boxes", i)}.webp" alt="${PHOTO_ALT[photoFor("boxes", i)]}" width="800" height="1000" loading="lazy" decoding="async">
     <span class="box-shade" aria-hidden="true"></span>
     <span class="box-num" aria-hidden="true">${i + 1}</span>
-    ${tag ? `<span class="dish-tag">${tag}</span>` : "<span></span>"}
+    <span class="box-price">${price} جنيه</span>
     <h3>${name}</h3>
     <p>${desc}</p>
-    <button type="button" class="add-btn" data-box="${name}">ضيف لطلبي +</button>
+    <button type="button" class="add-btn" data-box="${name}" data-price="${price}">ضيف لطلبي +</button>
   </article>`).join("");
 $("#boxesRow").addEventListener("click", (e) => {
   const b = e.target.closest("[data-box]");
-  if (b) addToOrder(b.dataset.box, "", b);
+  if (b) addToOrder(b.dataset.box, "", b, +b.dataset.price);
 });
 
 /* ---------- marquee duplicate for seamless loop ---------- */
@@ -392,11 +410,7 @@ if (!reduced) {
     fire.style.transform = `translate(${cx * r.width - fire.offsetWidth / 2}px,${cy * r.height - fire.offsetHeight / 2}px)`;
     bg.style.transform = `scale(1.045) translate(${x * -16}px,${y * -10}px)`;
     ghost.style.translate = `${x * -38}px ${y * -24}px`;
-    if (badge) badge.style.translate = `${x * 18}px ${y * 13}px`;
     copy.style.translate = `${x * 7}px ${y * 5}px`;
-    if (finePointer && archWrap.classList.contains("tilt-ready"))
-      archWrap.style.transform =
-        `perspective(900px) rotateY(${x * -7}deg) rotateX(${y * 5}deg) translate(${x * 10}px,${y * 7}px)`;
     if (heroActive || Math.abs(px - cx) > .0008 || Math.abs(py - cy) > .0008)
       heroRaf = requestAnimationFrame(heroStep);
   };
@@ -413,7 +427,6 @@ if (!reduced) {
     hero.classList.remove("fire-awake");
     cancelAnimationFrame(heroRaf); heroRaf = requestAnimationFrame(heroStep);
   });
-  setTimeout(() => archWrap.classList.add("tilt-ready"), 1500);
 }
 
 /* magnetic primary buttons (desktop only) */
