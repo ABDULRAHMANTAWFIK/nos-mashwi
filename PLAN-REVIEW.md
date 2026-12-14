@@ -175,3 +175,9 @@
   actions, cleaner framed map, pulsing pin) and the old neighbouring
   landmark deleted from section/map/meta/footer (zero mentions verified);
   screenshots `screenshots/v16-*`, republish `?v=visit16`.
+
+## v17 (cart17) — cart bar hidden until first item
+- [x] Bar invisible on load/empty cart at 360/390/430/1440; slides up on
+  first add with fly-to-cart intact; second add updates count/total;
+  emptying from the drawer hides the bar and closes the drawer; zero
+  errors/overflow; screenshots `screenshots/v17-*`, republish `?v=cart17`.

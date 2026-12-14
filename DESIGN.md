@@ -353,3 +353,10 @@ detailed address, optional notes and optional current location, shows
   illustrative map with pulsing ½ pin/rings, dotted route, street sign and
   one opposite landmark only. The old neighbouring landmark was removed
   from the address, map, meta/OG/JSON-LD and footer at the owner's request.
+
+## v17 (cart17) — cart bar appears only with items
+- Fixed cart bar is hidden by default (translateY 115% + visibility
+  hidden + pointer-events none); `.has-items` slides it up. Fly-to-cart
+  targets the bar's final bottom-of-viewport position. Footer safe-area
+  padding applies only under `body.cart-visible`. Reduced motion: no
+  slide transition.

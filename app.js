@@ -139,6 +139,8 @@ function renderOrder() {
   $("#cartLabel").textContent = n ? `${n} ${n === 1 ? "صنف" : "أصناف"} في سلتك` : "سلتك فاضية";
   $("#openCheckout").disabled = !n;
   cartBar.classList.toggle("has-items", !!n);
+  cartBar.setAttribute("aria-hidden", String(!n));
+  document.body.classList.toggle("cart-visible", !!n);
   if (!order.size) {
     body.innerHTML = `<div class="drawer-empty"><span class="big">🔥</span>
       لسه ما اخترتش حاجة.<br>روح للمنيو وضيف اللي نفسك فيه.</div>`;
@@ -165,7 +167,9 @@ function flyToCart(sourceEl) {
   const card = sourceEl.closest("article");
   const img = card ? card.querySelector("img") : null;
   const b = bar.getBoundingClientRect();
-  const targetX = b.left + 44, targetY = b.top + b.height / 2;
+  // Bar may still be sliding up on first add: aim at its final resting
+  // spot (bottom of viewport) so the photo never flies to a hidden target.
+  const targetX = b.left + 44, targetY = innerHeight - b.height / 2;
   if (!img) { pulse(); return; }
   const a = img.getBoundingClientRect();
   if (a.bottom < 0 || a.top > innerHeight) { pulse(); return; }
@@ -211,7 +215,12 @@ $("#drawerBody").addEventListener("click", (e) => {
     item.qty -= 1;
     if (item.qty <= 0) order.delete(dec.dataset.dec);
   }
-  if (inc || dec) renderOrder();
+  if (inc || dec) {
+    renderOrder();
+    // Cart emptied from inside the drawer: close it instead of leaving
+    // an empty checkout open over a now-hidden cart bar.
+    if (dec && !order.size) setDrawer(false);
+  }
 });
 
 /* ---------- status announcements (aria-live only, nothing fixed/floating) ---------- */

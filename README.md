@@ -158,3 +158,17 @@ https://abdulrahmantawfik.github.io/nos-mashwi/
 - Verified visually at 360x740 / 390x844 / 430x932 / 1440x900: zero JS
   errors, zero horizontal overflow, all four links correct, fixed cart bar
   does not cover the section when scrolled. Screenshots `screenshots/v16-*`.
+
+## v17 cart bar hidden until first item (cart17)
+- Owner: «خلي الجزئية بتاعت السلة متظهرش غير لما يضيف حاجة ف السلة».
+  The fixed cart/checkout bar is now fully hidden (translated below the
+  viewport, visibility hidden, aria-hidden) while the cart is empty — no
+  «سلتك فاضية» bar and no disabled checkout button on load.
+- First add slides it up smoothly; fly-to-cart aims at the bar's final
+  resting spot so the photo never flies to a hidden target. Emptying the
+  cart slides it back down and closes the checkout drawer if it was open.
+  Footer bottom padding only grows while the bar is visible.
+- Verified in Chromium at 360x740 / 390x844 / 430x932 / 1440x900: hidden
+  before, fly photo present during first add, visible after (60 then
+  110 EGP), hidden again after emptying, drawer auto-closed, zero JS
+  errors, zero horizontal overflow. Screenshots `screenshots/v17-*`.
