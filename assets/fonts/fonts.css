@@ -7,3 +7,12 @@
 @font-face{font-family:'Rubik';font-style:normal;font-weight:600 700;font-display:swap;src:url('rubik-600.woff2') format('woff2')}
 @font-face{font-family:'Rubik';font-style:normal;font-weight:800 900;font-display:swap;src:url('rubik-800.woff2') format('woff2')}
 @font-face{font-family:'Rakkas';font-style:normal;font-weight:400;font-display:swap;src:url('rakkas-400.woff2') format('woff2')}
+/* Mobile type (v13, owner request): Almarai — clear, readable Arabic, distinct
+   from desktop Changa/Rubik/Rakkas. Self-hosted subset WOFF2, SIL OFL 1.1
+   (Almarai-OFL.txt), source github.com/google/fonts ofl/almarai.
+   Declared inside a mobile media query so desktop never downloads it. */
+@media(max-width:960px){
+@font-face{font-family:'Almarai';font-style:normal;font-weight:400;font-display:swap;src:url('almarai-400.woff2') format('woff2')}
+@font-face{font-family:'Almarai';font-style:normal;font-weight:700;font-display:swap;src:url('almarai-700.woff2') format('woff2')}
+@font-face{font-family:'Almarai';font-style:normal;font-weight:800;font-display:swap;src:url('almarai-800.woff2') format('woff2')}
+}
