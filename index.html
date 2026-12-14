@@ -14,14 +14,36 @@
 <meta property="og:locale" content="ar_EG">
 <link rel="canonical" href="https://abdulrahmantawfik.github.io/nos-mashwi/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/changa-800.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/rubik-400.woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=intro4">
 <link rel="preload" as="image" href="assets/photos/hero-grill-embers.webp" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=motion3">
+<link rel="stylesheet" href="styles.css?v=intro4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"نص مشوي","slogan":"نصك الحلو مشوي","servesCuisine":"مشويات","telephone":["+201112030721","+201042436767"],"address":{"@type":"PostalAddress","streetAddress":"شارع البحر الأعظم، بجوار شركة الغاز القديمة، أمام مطعم كبدة ومخ وكافيه بودا","addressLocality":"مركز الفشن","addressCountry":"EG"},"sameAs":["https://www.facebook.com/profile.php?id=61596507242344"]}
 </script>
 </head>
 <body>
+<!-- ===== Cinematic intro v4: skewers drop, neon 1/2 ignites, doors open (skippable, auto-hides) ===== -->
+<div class="intro" id="intro" role="dialog" aria-modal="false" aria-label="دخلة نص مشوي — اضغط للتخطي">
+  <div class="intro-door door-start" aria-hidden="true"></div>
+  <div class="intro-door door-end" aria-hidden="true"></div>
+  <div class="intro-stage" aria-hidden="true">
+    <div class="intro-neon">½</div>
+    <div class="intro-grill">
+      <div class="intro-skewer sk1"><img src="assets/photos/kofta-skewers.webp" alt="" width="600" height="898"></div>
+      <div class="intro-skewer sk2"><img src="assets/photos/chicken-skewers.webp" alt="" width="600" height="338"></div>
+      <div class="intro-skewer sk3"><img src="assets/photos/steak-fire.webp" alt="" width="900" height="1600"></div>
+      <div class="intro-skewer sk4"><img src="assets/photos/kofta-skewers.webp" alt="" width="600" height="898"></div>
+      <div class="intro-coals"></div>
+      <div class="intro-sparks" id="introSparks"></div>
+    </div>
+    <div class="intro-emberline"><span></span></div>
+    <div class="intro-logo"><img src="assets/logo-nos-mashwi-transparent.png" alt="" width="972" height="551"></div>
+    <p class="intro-tag">نصك الحلو مشوي</p>
+  </div>
+  <button class="intro-skip" id="introSkip" type="button">تخطي الدخلة ✕</button>
+</div>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <header class="topbar" id="topbar">
@@ -59,12 +81,12 @@
     <div class="ember-bed" aria-hidden="true"></div>
 
     <div class="hero-copy">
+      <p class="hero-kicker reveal">يا أهلاً بيك على الفحم</p>
       <p class="eyebrow reveal"><span class="eyebrow-line"></span> مشويات على الفحم — الفشن</p>
       <h1 class="hero-title" aria-label="نار هادية، طعم صاحي">
-        <span class="word"><span>نار</span></span>
-        <span class="word accent"><span>هادية…</span></span>
-        <span class="word"><span>طعم</span></span>
-        <span class="word accent"><span>صاحي</span></span>
+        <span class="word line"><span>نار هادية…</span></span>
+        <span class="word line accent"><span>طعم صاحي</span></span>
+        <span class="word line outline"><span>½ مشوي</span></span>
       </h1>
       <div class="ember-line" aria-hidden="true"><span></span></div>
       <p class="hero-sub reveal">في <strong>نص مشوي</strong> المشويات بتتولد على مهل: كفتة وطرب وحواوشي وفراخ،
@@ -91,6 +113,9 @@
       <div class="hero-badge" aria-hidden="true">نصك<br>الحلو<br>مشوي</div>
     </div>
 
+    <div class="hero-strip" aria-hidden="true">
+      <img src="assets/photos/kofta-skewers.webp" alt="" loading="lazy"><img src="assets/photos/embers.webp" alt="" loading="lazy"><img src="assets/photos/chicken-skewers.webp" alt="" loading="lazy"><img src="assets/photos/steak-fire.webp" alt="" loading="lazy"><img src="assets/photos/mixed-platter.webp" alt="" loading="lazy">
+    </div>
     <a class="scroll-hint" href="#story" aria-label="انزل لحكايتنا"><span></span></a>
   </section>
 
@@ -217,9 +242,9 @@
           <path class="route" d="M60 360 V250 H150 V170" fill="none" stroke="#f97316" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
           <g class="pin">
             <path d="M150 108c-22 0-36 15-36 33 0 24 36 55 36 55s36-31 36-55c0-18-14-33-36-33Z" fill="#e63b12"/>
-            <text x="150" y="152" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="Cairo,sans-serif">½</text>
+            <text x="150" y="152" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" font-family="Changa,sans-serif">½</text>
           </g>
-          <text x="150" y="345" text-anchor="middle" font-size="19" font-weight="700" fill="#f7eede" font-family="Cairo,sans-serif">شارع البحر الأعظم</text>
+          <text x="150" y="345" text-anchor="middle" font-size="19" font-weight="700" fill="#f7eede" font-family="Changa,sans-serif">شارع البحر الأعظم</text>
         </svg>
       </div>
     </div>
@@ -266,6 +291,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=motion3" defer></script>
+<script src="app.js?v=intro4" defer></script>
 </body>
 </html>
