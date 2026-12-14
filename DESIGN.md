@@ -3,7 +3,7 @@ version: 2.0-approved-dark-fire-hero
 name: Nos-Mashwi-Design-System
 status: معتمد — المرحلتان ب و ج، هيرو داكن ناري بالكامل
 restaurant: "1/2 مشوي — نصك الحلو مشوي"
-location: "مركز الفشن، شارع البحر الأعظم، بجوار شركة الغاز القديمة، أمام مطعم كبدة ومخ وكافيه بودا"
+location: "مركز الفشن، شارع البحر الأعظم، أمام مطعم كبدة ومخ وكافيه بودا"
 phones: ["01112030721", "01042436767"]
 facebook: "https://www.facebook.com/profile.php?id=61596507242344"
 
@@ -256,7 +256,7 @@ motion:
 
 ### مؤكد ويُستخدم كما هو
 - 1/2 مشوي، شعار «نصك الحلو مشوي».
-- مركز الفشن، شارع البحر الأعظم، بجوار شركة الغاز القديمة، أمام مطعم كبدة ومخ وكافيه بودا.
+- مركز الفشن، شارع البحر الأعظم، أمام مطعم كبدة ومخ وكافيه بودا.
 - 01112030721 و01042436767.
 - فيسبوك: https://www.facebook.com/profile.php?id=61596507242344
 
@@ -346,3 +346,10 @@ detailed address, optional notes and optional current location, shows
   phone, address, notes and optional location scroll above them.
 - WhatsApp orders go to the owner's trial number 01122766913 until the
   restaurant has a WhatsApp number (01112030721 / 01042436767 have none).
+
+## v16 (visit16) — visit polish + landmark removal
+- Visit card: cream gradient with ember top rule and ghost ½, lead line,
+  address pill with pin icon, icon actions in a 2×2 grid, framed dark
+  illustrative map with pulsing ½ pin/rings, dotted route, street sign and
+  one opposite landmark only. The old neighbouring landmark was removed
+  from the address, map, meta/OG/JSON-LD and footer at the owner's request.

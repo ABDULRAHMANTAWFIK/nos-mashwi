@@ -169,3 +169,9 @@
   phone, address, notes and optional location scroll above them.
 - WhatsApp orders go to the owner's trial number 01122766913 until the
   restaurant has a WhatsApp number (01112030721 / 01042436767 have none).
+
+## v16 (visit16) — visit polish + landmark removal
+- [x] Visit section improved beyond v14 (hierarchy, address pill, icon
+  actions, cleaner framed map, pulsing pin) and the old neighbouring
+  landmark deleted from section/map/meta/footer (zero mentions verified);
+  screenshots `screenshots/v16-*`, republish `?v=visit16`.

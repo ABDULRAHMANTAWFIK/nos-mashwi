@@ -1,7 +1,7 @@
 # موقع نص مشوي — 1/2 مشوي
 
 موقع static عربي RTL لمطعم «نص مشوي» (نصك الحلو مشوي) في مركز الفشن،
-شارع البحر الأعظم بجوار شركة الغاز القديمة، أمام مطعم كبدة ومخ وكافيه بودا.
+شارع البحر الأعظم، أمام مطعم كبدة ومخ وكافيه بودا.
 أرقام الطلب: 01112030721 — 01042436767.
 
 ## التشغيل محلياً
@@ -145,3 +145,16 @@ https://abdulrahmantawfik.github.io/nos-mashwi/
 - Verified at 390x844: all 5 tabs (31 photos) loaded + visible after scroll,
   boxes section opacity 1, drawer scrolls (726px content / 445px viewport)
   with every field reachable, zero page errors. Screenshots `screenshots/v15-*`.
+
+## v16 visit polish + landmark removal (visit16)
+- Owner asked to improve the visit section further and remove the old
+  neighbouring landmark entirely. Address is now «مركز الفشن — شارع البحر
+  الأعظم، أمام مطعم كبدة ومخ وكافيه بودا» in the section, meta/OG/JSON-LD
+  and footer; its map marker is gone (verified zero mentions site-wide).
+- Richer card: ember top rule, ghost ½, lead line, address pill with pin
+  icon, icon call/directions/Facebook actions (2×2, ≥56px), and a cleaner
+  framed illustrative map — pulsing ½ pin with rings, animated dotted route,
+  street sign, single opposite landmark (كبدة ومخ وكافيه بودا), الفشن chip.
+- Verified visually at 360x740 / 390x844 / 430x932 / 1440x900: zero JS
+  errors, zero horizontal overflow, all four links correct, fixed cart bar
+  does not cover the section when scrolled. Screenshots `screenshots/v16-*`.
