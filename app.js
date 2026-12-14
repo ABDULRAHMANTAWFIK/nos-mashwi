@@ -305,8 +305,8 @@ $("#menuSearch").addEventListener("input", (e) => {
 
 /* 3D tilt (fine pointers only) — smoothed with rAF lerp */
 const finePointer = matchMedia("(pointer:fine)").matches;
-function tiltify(card, strength = 7, lift = -6) {
-  if (reduced || !finePointer || card.dataset.tiltBound) return;
+function tiltify(card, strength = 7, lift = -6, allowTouch = false) {
+  if (reduced || (!finePointer && !allowTouch) || card.dataset.tiltBound) return;
   card.dataset.tiltBound = "1";
   let raf = 0, tx = 0, ty = 0, cx = 0, cy = 0, hovering = false;
   const step = () => {
@@ -404,9 +404,11 @@ if (!reduced) {
     ghost = $(".hero-ghost"), badge = $(".hero-badge"), archWrap = $(".hero-arch-wrap"),
     copy = $(".hero-copy");
   let px = .5, py = .5, cx = .5, cy = .5, heroRaf = 0, heroActive = false;
+  let heroRect = hero.getBoundingClientRect();
+  addEventListener("resize", () => { heroRect = hero.getBoundingClientRect(); }, { passive: true });
   const heroStep = () => {
     cx += (px - cx) * .12; cy += (py - cy) * .12;
-    const x = cx - .5, y = cy - .5, r = hero.getBoundingClientRect();
+    const x = cx - .5, y = cy - .5, r = heroRect;
     fire.style.transform = `translate(${cx * r.width - fire.offsetWidth / 2}px,${cy * r.height - fire.offsetHeight / 2}px)`;
     bg.style.transform = `scale(1.045) translate(${x * -16}px,${y * -10}px)`;
     ghost.style.translate = `${x * -38}px ${y * -24}px`;
@@ -415,7 +417,8 @@ if (!reduced) {
       heroRaf = requestAnimationFrame(heroStep);
   };
   hero.addEventListener("pointermove", (e) => {
-    const r = hero.getBoundingClientRect();
+    heroRect = hero.getBoundingClientRect();
+    const r = heroRect;
     px = (e.clientX - r.left) / r.width;
     py = (e.clientY - r.top) / r.height;
     heroActive = true;
@@ -442,6 +445,8 @@ if (!reduced && finePointer) {
   });
   $$(".box-card").forEach((c) => tiltify(c, 6, -10));
 }
+
+tiltify($(".hero-arch-wrap"), 5, -4, true);
 
 /* drag rows with inertia (mouse); touch keeps native scroll + snap */
 function dragRow(row) {
@@ -505,10 +510,18 @@ if (!reduced) {
   const canvas = $("#sparks");
   if (reduced || !canvas) return;
   const ctx = canvas.getContext("2d");
+  const sprite = document.createElement("canvas");
+  sprite.width = sprite.height = 64;
+  const sg = sprite.getContext("2d").createRadialGradient(32, 32, 0, 32, 32, 32);
+  sg.addColorStop(0, "rgba(255,240,210,1)");
+  sg.addColorStop(.35, "rgba(255,176,58,.85)");
+  sg.addColorStop(1, "rgba(230,59,18,0)");
+  const sctx = sprite.getContext("2d");
+  sctx.fillStyle = sg; sctx.fillRect(0, 0, 64, 64);
   let W, H, parts = [], raf, running = false, t = 0;
-  const maxParts = () => (innerWidth <= 640 ? 34 : innerWidth <= 1024 ? 48 : 66);
+  const maxParts = () => (innerWidth <= 640 ? 30 : innerWidth <= 1024 ? 40 : 54);
   function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(devicePixelRatio || 1, innerWidth <= 640 ? 1 : 1.25);
     W = canvas.offsetWidth; H = canvas.offsetHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -530,6 +543,7 @@ if (!reduced) {
   function frame() {
     if (!running) return;
     t++;
+    ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, W, H);
     const cap = maxParts();
     if (parts.length < cap && Math.random() < .72) parts.push(spawn());
@@ -541,12 +555,9 @@ if (!reduced) {
       p.y += p.vy * (1 + Math.sin(p.life / 34 + p.phase) * .18);
       const fade = Math.sin((p.life / p.max) * Math.PI);
       const flicker = .72 + Math.sin(p.life / 5 + p.phase) * .28;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r * flicker, 0, Math.PI * 2);
-      ctx.fillStyle = `hsla(${p.hue},96%,${52 + flicker * 12}%,${fade * .82})`;
-      ctx.shadowColor = "rgba(249,115,22,.85)";
-      ctx.shadowBlur = p.r > 2.6 ? 13 : 7;
-      ctx.fill();
+      const rad = p.r * flicker * 3;
+      ctx.globalAlpha = fade * .9;
+      ctx.drawImage(sprite, p.x - rad, p.y - rad, rad * 2, rad * 2);
     }
     raf = requestAnimationFrame(frame);
   }

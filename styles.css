@@ -943,3 +943,46 @@ body.intro-done .hero-arch-wrap{transition-delay:.35s}
   .dev-credit{flex-wrap:nowrap;font-size:.84rem;padding:.5rem .9rem;gap:.4rem}
   .dev-credit a{font-size:.9rem;white-space:nowrap}
 }
+
+/* ===== v10 perf: same effects, cheaper paint (owner: keep all effects, fix lag) ===== */
+.smoke{filter:none;background:radial-gradient(closest-side,rgba(190,155,115,.32),transparent 72%)}
+.smoke-b{background:radial-gradient(closest-side,rgba(249,115,22,.20),transparent 72%)}
+.smoke-c{background:radial-gradient(closest-side,rgba(210,175,140,.18),transparent 72%)}
+.hero .smoke{filter:none}
+.cursor-fire{mix-blend-mode:normal;opacity:0}
+.hero.fire-awake .cursor-fire{opacity:.75}
+.ember-bed{mix-blend-mode:normal}
+.hero-glow{mix-blend-mode:normal}
+.dish,.box-card,.story-card,.g-card,.dish-photo img{will-change:auto}
+.topbar{backdrop-filter:blur(10px) saturate(1.15)}
+.hero{contain:layout paint}
+.menu,.boxes,.visit{contain:layout style}
+
+/* ===== v11 mobile effects ON (owner: no effects on mobile + broken).
+   Re-enable every effect that earlier mobile queries switched off,
+   using transform/opacity only so it stays smooth. ===== */
+@media(max-width:960px){
+  .hero-badge{animation:badgeRock 5s ease-in-out infinite}
+  .hero-ghost{animation:ghostFloat 9s ease-in-out infinite}
+  .arch-photo img{animation:archZoom 14s ease-in-out infinite alternate}
+  .hero-bg img{animation:heroKen 22s ease-in-out infinite alternate}
+  .hero-glow{animation:glowBreathe 3.2s ease-in-out infinite alternate}
+  .arch-logo{animation:logoGlow 4.5s ease-in-out infinite alternate}
+  .hero-arch{animation:archFloat 7s ease-in-out infinite}
+  .smoke-a{animation:drift 14s ease-in-out infinite alternate}
+  .smoke-b{animation:drift 11s ease-in-out infinite alternate-reverse}
+  .smoke-c{animation:drift 19s ease-in-out infinite alternate-reverse}
+  .ember-bed{animation:emberBed 2.8s ease-in-out infinite alternate}
+  .hero-title{line-height:1.18}
+  .hero-title .word.line{padding-block:.16em;margin-block:-.16em}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-badge,.hero-ghost,.arch-photo img,.hero-bg img,.hero-glow,
+  .arch-logo,.hero-arch,.smoke-a,.smoke-b,.smoke-c,.ember-bed{animation:none!important}
+}
+/* hero content must appear right as doors open, never sit invisible */
+body.intro-done .hero .reveal.in{opacity:1;transform:none;transition-duration:.6s}
+body.intro-done .hero-sub{transition-delay:.1s}
+body.intro-done .hero-ctas{transition-delay:.2s}
+body.intro-done .hero-chips{transition-delay:.3s}
+body.intro-done .hero-arch-wrap{transition-delay:.15s}
