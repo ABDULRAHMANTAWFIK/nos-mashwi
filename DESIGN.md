@@ -336,3 +336,13 @@ the item photo flies in an arc into it on add. Checkout collects name, mobile,
 detailed address, optional notes and optional current location, shows
 «حساب الأوردر غير شامل مصاريف التوصيل», and submits via WhatsApp deep link
 (number pending owner choice; single `WHATSAPP_NUMBER` constant in app.js).
+
+## v15 (menu15) — photo loading + checkout drawer + trial WhatsApp
+- Dish/box photos: warm ember placeholder, first row eager, rest prefetch
+  800px ahead via IntersectionObserver; no reveal-opacity gating on box
+  cards; a menu card is never an empty black rectangle.
+- Checkout drawer body is the only scroller (min-height:0); total, delivery
+  note and WhatsApp button stay pinned in the drawer footer while name,
+  phone, address, notes and optional location scroll above them.
+- WhatsApp orders go to the owner's trial number 01122766913 until the
+  restaurant has a WhatsApp number (01112030721 / 01042436767 have none).

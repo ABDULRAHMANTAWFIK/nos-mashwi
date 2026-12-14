@@ -112,10 +112,36 @@ https://abdulrahmantawfik.github.io/nos-mashwi/
   link, denial never blocks the order). «إتمام الطلب على واتساب» validates
   name/phone/address/items then opens wa.me with a formatted Arabic message
   incl. items, total, delivery note, customer data and location link if given.
-- **WhatsApp number pending owner choice** between 01112030721 and 01042436767:
-  single constant `WHATSAPP_NUMBER` at the top of the checkout block in app.js;
-  until set, submit shows a clear message and call numbers remain available.
+- **WhatsApp number (trial):** the owner's own **01122766913**
+  (`WHATSAPP_NUMBER = "201122766913"` in app.js), set 14 Dec 2026 because the
+  restaurant numbers 01112030721 / 01042436767 have no WhatsApp. Replace with
+  the restaurant's WhatsApp number when available.
 - Verified in Chromium at 360×740, 390×844, 430×932, 1440×900: zero JS errors,
   zero horizontal overflow, all 31 item photos load with correct mapping,
   fly-to-cart, qty edit, validation, geolocation grant + denial, WhatsApp
   message content incl. location link. Screenshots `screenshots/v14-*`.
+
+## v15 menu-photo loading fix + checkout drawer scroll + trial WhatsApp (menu15)
+- Review of `v14-menu-sandwiches-390.png` showed many blank/black dish photos.
+  Diagnosis in Chromium 390x844 with gradual real scrolling: all 31 item
+  photos DO load and are visible (naturalWidth>0, opacity 1) — the blanks
+  were native `loading="lazy"` images that had not started loading yet in a
+  full-page capture / fast scroll. Two real bugs found alongside:
+  (1) boxes-section cards 2-5 stayed `opacity:0` (reveal gating on a
+  horizontal row), (2) checkout drawer did not scroll — footer overlapped
+  and hid address/notes/location fields (missing `min-height:0` on the flex
+  drawer body).
+- Fixes: first 4 dish photos of each tab eager; IntersectionObserver flips
+  remaining dish/box photos to eager 800px before they enter the viewport;
+  warm ember gradient placeholder behind every dish/box photo (never a black
+  void); box cards no longer reveal-gated; reveal IO threshold 0.05 +
+  rootMargin; drawer head/foot `flex:0 0 auto`, body `min-height:0` +
+  `overflow-y:auto` + overscroll containment, compact footer.
+- WhatsApp trial number set (see v14 note above): submit builds
+  `https://wa.me/201122766913?text=...` with items, total, delivery note,
+  name/phone/address/notes and the optional Google Maps location link —
+  verified end-to-end with granted geolocation; fast-jump to menu bottom
+  loads 11/11 sandwich photos.
+- Verified at 390x844: all 5 tabs (31 photos) loaded + visible after scroll,
+  boxes section opacity 1, drawer scrolls (726px content / 445px viewport)
+  with every field reachable, zero page errors. Screenshots `screenshots/v15-*`.
