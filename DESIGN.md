@@ -317,3 +317,10 @@ motion:
 
 ## v12 layout system
 Container 1240px, one gutter token, start-aligned section heads, centred mobile hero stack, wrapped menu tabs, equal-height dish cards, bottom-aligned box cards, full-width sign header (two rows on mobile), scroll-padding for anchors. Effects unchanged; transform/opacity only.
+
+## v13 no-fixed UI + mobile Almarai
+Owner rejected any fixed chrome while scrolling: bottom bar, header nav row and
+scroll-progress deleted; header is a static sign bar at the top only. Hero word
+«½ مشوي» uses a solid fire-gradient fill instead of hollow outline. Mobile
+(≤960px) type switches to Almarai 400/700/800 (subset, media-gated); desktop
+keeps Changa/Rubik/Rakkas. Effects and perf11 optimisations retained.

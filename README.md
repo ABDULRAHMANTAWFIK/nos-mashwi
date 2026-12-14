@@ -81,3 +81,10 @@ https://abdulrahmantawfik.github.io/nos-mashwi/
 - Menu tabs wrap instead of clipping; dish cards are equal-height flex columns; box content is bottom-aligned.
 - Anchor offset uses `scroll-padding-top` so section titles never hide under the fixed header.
 - All effects and the perf11 optimisations are retained.
+
+## v13 no-fixed UI + mobile font (nofixed13)
+- Owner: «كلمة نص مشوي بايظة» + remove bottom bar and top nav row; while scrolling nothing fixed should show, only site content; also «غير الخط في الموبايل».
+- Hero word «½ مشوي» is now a solid fire-gradient fill (no hollow outline) with extra line-height/padding so sheen/yeh dots are intact.
+- Deleted: mobile bottom bar (اتصل بينا/المنيو/طلبي), header nav row (المنيو/البوكسات/زورونا), scroll-progress bar, floating toast. Header is static at the top only (position:relative) and scrolls away; only the intro and order drawer are fixed, when opened intentionally. Fly-to-cart only flies when the header cart is visible, otherwise the add button confirms in-card («اتضافت لطلبك ✓»).
+- Mobile font changed to **Almarai** (400/700/800, self-hosted subset WOFF2 ~47KB each, SIL OFL, google/fonts ofl/almarai) for headings, text, buttons and menu at ≤960px; desktop keeps Changa/Rubik/Rakkas and never downloads Almarai (media-gated @font-face).
+- Verified in Chromium at 360×740, 390×844, 430×932, 1440×900: zero JS errors, zero horizontal overflow, header relative, no nav/mobile-bar/progress in DOM, Almarai computed on mobile and Changa/Rubik on desktop, add-to-cart confirmation + count work. Screenshots `screenshots/v13-*`.

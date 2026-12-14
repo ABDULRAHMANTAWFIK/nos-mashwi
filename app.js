@@ -92,7 +92,7 @@ const photoFor = (catKey, i) => PHOTOS[catKey][i % PHOTOS[catKey].length];
 
 /* ---------- order state ---------- */
 const order = new Map(); // key -> {name, detail, qty, price}
-const orderCountEls = [$("#orderCount"), $("#orderCountMobile")];
+const orderCountEls = [$("#orderCount")];
 
 function orderTotalQty() {
   return [...order.values()].reduce((a, i) => a + i.qty, 0);
@@ -125,9 +125,10 @@ function renderOrder() {
 }
 function flyToCart(sourceEl) {
   if (reduced || !sourceEl) return;
-  const target = innerWidth <= 960 && mobileBar.classList.contains("show")
-    ? $("#openOrderMobile") : $("#openOrder");
+  const target = $("#openOrder");
   const a = sourceEl.getBoundingClientRect(), b = target.getBoundingClientRect();
+  const targetVisible = b.bottom > 0 && b.top < innerHeight && b.right > 0 && b.left < innerWidth;
+  if (!targetVisible) return; /* header scrolled away: in-card confirmation instead, no flight to invisible target */
   const dot = document.createElement("span");
   dot.className = "fly-ember";
   dot.setAttribute("aria-hidden", "true");
@@ -153,6 +154,10 @@ function addToOrder(name, detail = "", sourceEl = null, price = 0) {
   renderOrder();
   if (sourceEl) {
     sourceEl.classList.remove("added"); void sourceEl.offsetWidth; sourceEl.classList.add("added");
+    if (!sourceEl.dataset.label) sourceEl.dataset.label = sourceEl.textContent;
+    sourceEl.textContent = "اتضافت لطلبك ✓";
+    clearTimeout(sourceEl._confirmTimer);
+    sourceEl._confirmTimer = setTimeout(() => { sourceEl.textContent = sourceEl.dataset.label; }, 1400);
     flyToCart(sourceEl);
   }
   toast(`اتضاف «${name}${detail ? " — " + detail : ""}» بـ${fmtPrice(price)} لطلبك 🔥`);
@@ -168,15 +173,8 @@ $("#drawerBody").addEventListener("click", (e) => {
   if (inc || dec) renderOrder();
 });
 
-/* ---------- toast ---------- */
-let toastTimer;
-function toast(msg) {
-  const t = $("#toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
-}
+/* ---------- status announcements (aria-live only, nothing fixed/floating) ---------- */
+function toast(msg) { $("#toast").textContent = msg; }
 
 /* ---------- drawer ---------- */
 const drawer = $("#orderDrawer"), backdrop = $("#drawerBackdrop");
@@ -193,20 +191,24 @@ function setDrawer(open) {
   document.body.style.overflow = open ? "hidden" : "";
 }
 $("#openOrder").addEventListener("click", () => setDrawer(true));
-$("#openOrderMobile").addEventListener("click", () => setDrawer(true));
 $("#closeOrder").addEventListener("click", () => setDrawer(false));
 backdrop.addEventListener("click", () => setDrawer(false));
 addEventListener("keydown", (e) => { if (e.key === "Escape") setDrawer(false); });
 
-$("#copyOrder").addEventListener("click", async () => {
+$("#copyOrder").addEventListener("click", async (e) => {
+  const btn = e.currentTarget, label = btn.textContent;
   if (!order.size) { toast("قائمة طلبك فاضية لسه"); return; }
   const lines = [...order.values()].map((i) =>
     `• ${i.name}${i.detail ? " (" + i.detail + ")" : ""} × ${i.qty} — ${fmtPrice(i.price * i.qty)}`);
   const text = `طلب من موقع نص مشوي:\n${lines.join("\n")}\nالإجمالي: ${fmtPrice(orderTotalPrice())}`;
   try {
     await navigator.clipboard.writeText(text);
-    toast("اتنسخ طلبك — الصقه أو اقراه في المكالمة ✅");
+    btn.textContent = "اتنسخ طلبك ✅";
+    setTimeout(() => { btn.textContent = label; }, 2200);
+    toast("اتنسخ طلبك — الصقه أو اقراه في المكالمة");
   } catch {
+    btn.textContent = "اقرأ طلبك في المكالمة";
+    setTimeout(() => { btn.textContent = label; }, 2200);
     toast("ما قدرناش ننسخ، اقرأ طلبك في المكالمة");
   }
 });
@@ -379,16 +381,11 @@ function runCounter(el) {
   })(t0);
 }
 
-/* ---------- header, progress, mobile bar, parallax ---------- */
-const topbar = $("#topbar"), progress = $("#scrollProgress"), mobileBar = $("#mobileBar");
+/* ---------- hero parallax only (header is static, nothing fixed while scrolling) ---------- */
 const parallaxEls = $$("[data-parallax]");
 let ticking = false;
 function onScroll() {
   const y = scrollY;
-  topbar.classList.toggle("shrunk", y > 60);
-  mobileBar.classList.toggle("show", y > innerHeight * 0.55);
-  const max = document.documentElement.scrollHeight - innerHeight;
-  progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
   if (!reduced && y < innerHeight * 1.2) {
     parallaxEls.forEach((el) => {
       el.style.translate = `0 ${y * parseFloat(el.dataset.parallax)}px`;

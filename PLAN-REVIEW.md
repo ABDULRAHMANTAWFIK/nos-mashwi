@@ -157,3 +157,4 @@
 - [x] v10/v11: علاج اللاج مع بقاء كل الإيفيكتات ظاهرة على الموبايل، كسر كاش perf11، أول تحميل 1.22MB→0.56MB تقريباً.
 
 - [x] v12: visual layout audit at 360/390/430/1440, unified container/alignment, new full-width sign header, wrapped tabs, equal cards, anchor scroll-padding, screenshots `screenshots/layout12-*`, republish `?v=layout12`.
+- [x] v13: readable filled hero word, bottom bar + top nav + scroll progress + floating toast deleted, static header (nothing fixed while scrolling except intro/drawer), mobile font switched to Almarai subset, screenshots `screenshots/v13-*`, republish `?v=nofixed13`.
